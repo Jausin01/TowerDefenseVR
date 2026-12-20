@@ -48,6 +48,9 @@ func step() -> void:
 	CourageSystem.step(units, enemies, path, events)
 	_attack()
 	_resolve_deaths()
+	CorpseSystem.destroy_by_impacts(corpses, impacts_this_tick)
+	CorpseSystem.raise(self)
+	CorpseSystem.decay(corpses)
 	_check_end()
 
 
@@ -171,7 +174,7 @@ func _resolve_deaths() -> void:
 		var pos := enemy.position(path)
 		money += enemy.def.reward
 		events.append({kind = &"death", enemy_id = enemy.id, pos = pos})
-		if enemy.def.leaves_corpse:
+		if enemy.def.leaves_corpse and not enemy.is_raised:
 			var lifetime := roundi(CORPSE_LIFETIME_S * SimTypes.TICK_RATE)
 			corpses.append(CorpseState.new(_take_id(), pos, enemy.distance, lifetime, enemy.def))
 	enemies = remaining
