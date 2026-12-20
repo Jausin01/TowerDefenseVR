@@ -45,6 +45,7 @@ func step() -> void:
 	events.clear()
 	impacts_this_tick.clear()
 	_move_enemies()
+	CourageSystem.step(units, enemies, path, events)
 	_attack()
 	_resolve_deaths()
 	_check_end()
@@ -112,6 +113,8 @@ func _buy_upgrade(unit_id: int, upgrade_path: int) -> StringName:
 	money -= upgrade.cost
 	unit.spent += upgrade.cost
 	unit.upgrades[upgrade_path] += 1
+	if not unit.is_panicking():
+		unit.courage += upgrade.max_courage_add
 	return &""
 
 
@@ -135,7 +138,7 @@ func _move_enemies() -> void:
 func _attack() -> void:
 	for unit in units:
 		unit.cooldown_ticks = maxi(0, unit.cooldown_ticks - 1)
-		if unit.cooldown_ticks > 0 or unit.stat_damage() <= 0.0:
+		if unit.is_panicking() or unit.cooldown_ticks > 0 or unit.stat_damage() <= 0.0:
 			continue
 		var target := Targeting.first_in_range(unit.center(), unit.stat_range(), enemies, path)
 		if target == null:

@@ -31,6 +31,10 @@ func center() -> Vector2:
 	return Vector2(cell) + Vector2(def.footprint) / 2.0
 
 
+func is_panicking() -> bool:
+	return panic_ticks > 0
+
+
 func sell_value() -> int:
 	# A folga evita que 202.99999 vire 202.
 	return floori(spent * def.sell_ratio + 0.0001)
