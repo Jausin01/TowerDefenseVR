@@ -1,0 +1,132 @@
+extends GutTest
+## Joga pela interface: cliques na tela e botões do HUD.
+
+const PRIEST := preload("res://data/units/priest.tres")
+const FREE_CELL := Vector2i(14, 6)
+
+var main: Main
+var window: WindowMode
+var sim: Simulation
+
+
+func before_each() -> void:
+	main = load("res://app/main.tscn").instantiate()
+	add_child_autofree(main)
+	main.runner.set_process(false) # o teste controla o tempo
+	window = main.window_mode
+	sim = main.sim
+	await wait_process_frames(2)
+
+
+## Posição na tela do centro de um footprint 2x2 na casa.
+func _screen(cell: Vector2i) -> Vector2:
+	return window.camera.unproject_position(Vector3(cell.x + 1.0, 0, cell.y + 1.0))
+
+
+func _mouse(pos: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.position = pos
+	window._unhandled_input(event)
+
+
+func _click(pos: Vector2) -> void:
+	_mouse(pos, true)
+	_mouse(pos, false)
+
+
+func _place_priest() -> UnitState:
+	window.hud.shop_pressed.emit(PRIEST)
+	_click(_screen(FREE_CELL))
+	return sim.units[0]
+
+
+func test_shop_then_click_places_hero_and_selects_it() -> void:
+	var unit := _place_priest()
+	assert_eq(unit.cell, FREE_CELL)
+	assert_eq(sim.money, 450)
+	assert_null(window.placing)
+	assert_eq(window.selected, unit)
+
+
+func test_refused_place_keeps_placing_and_explains() -> void:
+	window.hud.shop_pressed.emit(PRIEST)
+	_click(_screen(Vector2i(14, 3))) # em cima do caminho
+	assert_eq(sim.units.size(), 0)
+	assert_eq(window.placing, PRIEST)
+	assert_eq(window.hud.message_text(), Texts.REFUSALS[&"outside_area"])
+
+
+func test_shop_again_cancels() -> void:
+	window.hud.shop_pressed.emit(PRIEST)
+	window.hud.shop_pressed.emit(PRIEST)
+	assert_null(window.placing)
+
+
+func test_select_and_deselect() -> void:
+	var unit := _place_priest()
+	_click(_screen(Vector2i(24, 6)))
+	assert_null(window.selected)
+	_click(_screen(FREE_CELL))
+	assert_eq(window.selected, unit)
+
+
+func test_upgrade_and_sell_buttons() -> void:
+	var unit := _place_priest()
+	window.hud.upgrade_pressed.emit(0)
+	assert_eq(unit.upgrades[0], 1)
+	window.hud.sell_pressed.emit()
+	assert_eq(sim.units.size(), 0)
+	assert_null(window.selected)
+
+
+func test_drag_pans_without_clicking() -> void:
+	_place_priest()
+	window.zoom_by(0.5)
+	await wait_process_frames(2)
+	var before := window.camera.position
+	var start := _screen(Vector2i(24, 6))
+	_mouse(start, true)
+	var motion := InputEventMouseMotion.new()
+	motion.position = start + Vector2(80, 40)
+	motion.relative = Vector2(80, 40)
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	window._unhandled_input(motion)
+	_mouse(motion.position, false)
+	await wait_process_frames(2)
+	assert_ne(window.camera.position, before)
+	assert_not_null(window.selected, "arrastar não é clicar")
+
+
+func test_start_wave_and_speed() -> void:
+	window.hud.start_wave_pressed.emit()
+	assert_eq(sim.state, SimTypes.GameState.WAVE_RUNNING)
+	window.hud.speed_pressed.emit()
+	assert_eq(main.runner.speed, 2)
+	window.hud.speed_pressed.emit()
+	assert_eq(main.runner.speed, 1)
+
+
+func test_wave_is_drawn_and_defeat_can_restart() -> void:
+	_place_priest()
+	window.hud.start_wave_pressed.emit()
+	for i in 90:
+		main.runner.advance(1.0 / 30.0)
+	await wait_process_frames(2)
+	sim.lives = 1
+	sim.enemies[0].distance = 1000.0
+	main.runner.advance(1.0 / 30.0)
+	await wait_process_frames(2)
+	assert_true(window.hud.is_end_screen_visible())
+	window.hud.restart_pressed.emit()
+	await wait_process_frames(2)
+	assert_ne(main.sim, sim)
+	assert_eq(main.sim.lives, 20)
+	assert_false(window.hud.is_end_screen_visible())
+	assert_null(window.selected)
+
+
+func test_buttons_are_big_enough() -> void:
+	for button in window.hud.find_children("*", "Button", true, false):
+		assert_gte(button.custom_minimum_size.y, 64.0, button.name)

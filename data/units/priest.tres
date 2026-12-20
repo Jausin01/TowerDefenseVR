@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="UnitClassDef" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/priest.png" id="portrait"]
 [ext_resource type="Script" path="res://data/defs/unit_class_def.gd" id="1_hp4xu"]
 [ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="2_o31s0"]
 
@@ -48,6 +49,7 @@ max_courage_add = 50.0
 script = ExtResource("1_hp4xu")
 id = &"priest"
 display_name = "Padre das estacas"
+portrait = ExtResource("portrait")
 cost = 200
 attack_range = 4.5
 damage = 12.0

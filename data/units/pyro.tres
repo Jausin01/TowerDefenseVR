@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="UnitClassDef" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/pyro.png" id="portrait"]
 [ext_resource type="Script" path="res://data/defs/unit_class_def.gd" id="1_2pi3t"]
 [ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="2_6mpq8"]
 
@@ -48,6 +49,7 @@ cooldown_mult = 0.7
 script = ExtResource("1_2pi3t")
 id = &"pyro"
 display_name = "Incendiária"
+portrait = ExtResource("portrait")
 cost = 300
 attack_range = 2.5
 damage = 6.0

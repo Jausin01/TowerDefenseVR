@@ -6,7 +6,7 @@ GODOT="${GODOT:-/c/Program Files (x86)/Steam/steamapps/common/Godot Engine/godot
 "$GODOT" --headless --path . --import >/dev/null 2>&1 # atualiza o cache de class_name
 args=(-gdir=res://tests -ginclude_subdirs -gexit)
 [ -n "$1" ] && args+=("-gselect=$1")
-out=$("$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd "${args[@]}" 2>&1)
+out=$(timeout 180 "$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd "${args[@]}" 2>&1)
 code=$?
 echo "$out"
 # O GUT ignora scripts que não compilam e sai com 0: isso conta como falha.

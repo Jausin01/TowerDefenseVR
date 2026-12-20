@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="UnitClassDef" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/portraits/bishop.png" id="portrait"]
 [ext_resource type="Script" path="res://data/defs/unit_class_def.gd" id="1_ux88a"]
 [ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="2_f6nof"]
 
@@ -44,6 +45,7 @@ support_radius_add = 2.0
 script = ExtResource("1_ux88a")
 id = &"bishop"
 display_name = "Bispo do sino"
+portrait = ExtResource("portrait")
 cost = 250
 attack_range = 3.0
 courage_regen = 8.0
