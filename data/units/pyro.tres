@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="UnitClassDef" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/pyro.png" id="portrait"]
+[ext_resource type="Script" path="res://data/defs/unit_class_def.gd" id="1_2pi3t"]
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="2_6mpq8"]
+
+[sub_resource type="Resource" id="Resource_dwyxt"]
+script = ExtResource("2_6mpq8")
+display_name = "Tanque maior"
+cost = 180
+range_add = 0.5
+splash_add = 0.3
+
+[sub_resource type="Resource" id="Resource_qn8te"]
+script = ExtResource("2_6mpq8")
+display_name = "Bico largo"
+cost = 260
+range_add = 0.5
+splash_add = 0.4
+
+[sub_resource type="Resource" id="Resource_gg6vw"]
+script = ExtResource("2_6mpq8")
+display_name = "Mar de chamas"
+cost = 500
+damage_add = 4.0
+range_add = 0.5
+splash_add = 0.6
+
+[sub_resource type="Resource" id="Resource_5cyp4"]
+script = ExtResource("2_6mpq8")
+display_name = "Chama de enxofre"
+cost = 200
+damage_add = 4.0
+
+[sub_resource type="Resource" id="Resource_eyyba"]
+script = ExtResource("2_6mpq8")
+display_name = "Óleo negro"
+cost = 300
+damage_add = 6.0
+
+[sub_resource type="Resource" id="Resource_s7jv3"]
+script = ExtResource("2_6mpq8")
+display_name = "Fogo do juízo"
+cost = 550
+damage_add = 8.0
+cooldown_mult = 0.7
+
+[resource]
+script = ExtResource("1_2pi3t")
+id = &"pyro"
+display_name = "Incendiária"
+portrait = ExtResource("portrait")
+cost = 300
+attack_range = 3.5
+damage = 6.0
+damage_type = 2
+cooldown = 0.5
+splash_radius = 1.2
+courage_regen = 8.0
+panic_duration = 4.0
+upgrade_paths = Array[Array]([[SubResource("Resource_dwyxt"), SubResource("Resource_qn8te"), SubResource("Resource_gg6vw")], [SubResource("Resource_5cyp4"), SubResource("Resource_eyyba"), SubResource("Resource_s7jv3")]])

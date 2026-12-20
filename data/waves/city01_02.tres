@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_fkg4k"]
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="2_hi52q"]
+
+[resource]
+script = ExtResource("2_hi52q")
+groups = Array[Dictionary]([{
+&"count": 14,
+&"delay": 0.0,
+&"enemy": ExtResource("1_fkg4k"),
+&"interval": 0.9
+}])
+bonus = 70

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/map_def.gd" id="1_bphrp"]
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="2_5whmq"]
+[ext_resource type="Resource" path="res://data/waves/city01_01.tres" id="3_ovtjf"]
+[ext_resource type="Resource" path="res://data/waves/city01_02.tres" id="4_nnrto"]
+[ext_resource type="Resource" path="res://data/waves/city01_03.tres" id="5_rum7e"]
+[ext_resource type="Resource" path="res://data/waves/city01_04.tres" id="6_2kgp5"]
+[ext_resource type="Resource" path="res://data/waves/city01_05.tres" id="7_gkfmg"]
+[ext_resource type="Resource" path="res://data/waves/city01_06.tres" id="8_g1x31"]
+[ext_resource type="Resource" path="res://data/waves/city01_07.tres" id="9_2t5g1"]
+[ext_resource type="Resource" path="res://data/waves/city01_08.tres" id="10_xuc7b"]
+[ext_resource type="Resource" path="res://data/waves/city01_09.tres" id="11_5yhih"]
+[ext_resource type="Resource" path="res://data/waves/city01_10.tres" id="12_4w044"]
+
+[resource]
+script = ExtResource("1_bphrp")
+id = &"city01"
+display_name = "Vila murada"
+path_points = PackedVector2Array(0, 4, 32, 4, 32, 12, 8, 12, 8, 20, 40, 20)
+starting_money = 650
+build_areas = Array[Rect2i]([Rect2i(8, 6, 11, 5), Rect2i(20, 6, 11, 5), Rect2i(34, 5, 5, 8), Rect2i(10, 14, 11, 5), Rect2i(24, 14, 11, 5), Rect2i(12, 0, 11, 2)])
+waves = Array[ExtResource("2_5whmq")]([ExtResource("3_ovtjf"), ExtResource("4_nnrto"), ExtResource("5_rum7e"), ExtResource("6_2kgp5"), ExtResource("7_gkfmg"), ExtResource("8_g1x31"), ExtResource("9_2t5g1"), ExtResource("10_xuc7b"), ExtResource("11_5yhih"), ExtResource("12_4w044")])

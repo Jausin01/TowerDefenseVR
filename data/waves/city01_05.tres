@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_fh8vt"]
+[ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="2_becc5"]
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="3_vywae"]
+
+[resource]
+script = ExtResource("3_vywae")
+groups = Array[Dictionary]([{
+&"count": 14,
+&"delay": 0.0,
+&"enemy": ExtResource("1_fh8vt"),
+&"interval": 0.8
+}, {
+&"count": 1,
+&"delay": 6.0,
+&"enemy": ExtResource("2_becc5"),
+&"interval": 1.0
+}])
+bonus = 100

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="1_0r0pr"]
+
+[resource]
+script = ExtResource("1_0r0pr")
+id = &"apparition"
+display_name = "Aparição"
+max_hp = 60.0
+speed = 1.5
+leak_damage = 2
+reward = 15
+resistances = Dictionary[int, float]({
+0: 0.5
+})
+terror_radius = 4.5
+terror_drain = 20.0

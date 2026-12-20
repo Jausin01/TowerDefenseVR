@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="UnitClassDef" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/portraits/bishop.png" id="portrait"]
+[ext_resource type="Script" path="res://data/defs/unit_class_def.gd" id="1_ux88a"]
+[ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="2_f6nof"]
+
+[sub_resource type="Resource" id="Resource_mvuba"]
+script = ExtResource("2_f6nof")
+display_name = "Sino de bronze"
+cost = 120
+support_courage_add = 10.0
+
+[sub_resource type="Resource" id="Resource_vupps"]
+script = ExtResource("2_f6nof")
+display_name = "Cântico"
+cost = 200
+support_courage_add = 15.0
+
+[sub_resource type="Resource" id="Resource_43mg2"]
+script = ExtResource("2_f6nof")
+display_name = "Voz da catedral"
+cost = 400
+support_courage_add = 25.0
+max_courage_add = 50.0
+
+[sub_resource type="Resource" id="Resource_eaio0"]
+script = ExtResource("2_f6nof")
+display_name = "Repique longo"
+cost = 120
+support_radius_add = 1.0
+
+[sub_resource type="Resource" id="Resource_lmx1i"]
+script = ExtResource("2_f6nof")
+display_name = "Torre sineira"
+cost = 200
+support_radius_add = 1.5
+
+[sub_resource type="Resource" id="Resource_cqetu"]
+script = ExtResource("2_f6nof")
+display_name = "Dobre dos santos"
+cost = 400
+support_radius_add = 2.0
+
+[resource]
+script = ExtResource("1_ux88a")
+id = &"bishop"
+display_name = "Bispo do sino"
+portrait = ExtResource("portrait")
+cost = 250
+attack_range = 3.0
+courage_regen = 8.0
+panic_duration = 4.0
+support_radius = 3.5
+support_courage = 25.0
+upgrade_paths = Array[Array]([[SubResource("Resource_mvuba"), SubResource("Resource_vupps"), SubResource("Resource_43mg2")], [SubResource("Resource_eaio0"), SubResource("Resource_lmx1i"), SubResource("Resource_cqetu")]])
