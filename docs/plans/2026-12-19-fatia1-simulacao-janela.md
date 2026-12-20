@@ -504,7 +504,7 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
 - Modificar: `game/project.godot` e `export_presets.cfg`, com as configurações anotadas em `docs/spike-resultado.md`
 
 - [x] **Passo 1:** Configurar o export do Quest como hybrid app iniciando em painel, com as opções de rodar sem foco que funcionaram na Task 0. O botão "Entrar em VR" fica oculto nesta fatia, porque o modo mesa é a próxima fatia.
-- [ ] **Passo 2:** Verificação no Quest 3:
+- [x] **Passo 2:** Verificação no Quest 3:
   1. O jogo abre como painel.
   2. Dá pra jogar uma partida inteira com o ponteiro do controle e com a pinça da mão.
   3. Com o YouTube aberto ao lado e o foco nele, a onda continua andando.

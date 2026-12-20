@@ -19,5 +19,8 @@ No Windows o OpenXR fica desligado (`openxr/enabled.windows=false`), para o F5 a
 - Partida inteira vencida por toques via adb, em 2x: mediana de 72 fps em todas as ondas, até 34 inimigos e 14 heróis.
 - As pausas de 1 a 5 s no log coincidem com o óculos dormindo por estar fora da cabeça (`VrPowerManagerService`).
 
-Falta testar com o óculos na cabeça: gatilho do controle, pinça da mão, leitura dos textos e YouTube ao lado.
-A comparação Mobile x Compatibility não foi feita.
+- Partida inteira do dono do projeto, com o óculos na cabeça: 72 fps em todos os segundos das ondas 2 a 10
+  (até 33 inimigos). Ele fez os testes pedidos (gatilho, pinça, leitura e YouTube ao lado) e aprovou.
+- Balanceamento: ele venceu com 20 vidas e 9 heróis no máximo, sinal de que as ondas estão fáceis.
+
+A comparação Mobile x Compatibility não foi feita; com 72 fps estáveis no Mobile, não é urgente.
