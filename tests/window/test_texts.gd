@@ -35,3 +35,15 @@ func test_wave_summary_merges_groups() -> void:
 	var wave := WaveDef.new()
 	wave.groups = [{enemy = ghoul, count = 8}, {enemy = demon, count = 1}, {enemy = ghoul, count = 2}]
 	assert_eq(Texts.describe_wave(wave), "10× Carniçal\n1× Demônio")
+
+
+func test_wave_tells_how_to_answer_each_enemy() -> void:
+	var demon := EnemyDef.new()
+	demon.display_name = "Demônio"
+	demon.resistances = {SimTypes.DamageType.PHYSICAL: 0.25, SimTypes.DamageType.HOLY: 2.0}
+	var ghost := EnemyDef.new()
+	ghost.display_name = "Aparição"
+	ghost.terror_radius = 4.0
+	var wave := WaveDef.new()
+	wave.groups = [{enemy = demon, count = 1}, {enemy = ghost, count = 2}]
+	assert_eq(Texts.describe_wave(wave), "1× Demônio\n   fraco a sagrado, resiste a físico\n2× Aparição\n   assusta heróis")

@@ -162,7 +162,8 @@ func _build_side_panel(roster: Array[UnitClassDef]) -> void:
 	_wave_panel = VBoxContainer.new()
 	column.add_child(_wave_panel)
 	_label(_wave_panel, "Nesta onda", 28, Look.BRASS)
-	_wave_info = _label(_wave_panel, "", 26)
+	_wave_info = _label(_wave_panel, "", 22)
+	_wave_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE

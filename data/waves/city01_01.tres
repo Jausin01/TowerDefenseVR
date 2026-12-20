@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_c6fte")
 groups = Array[Dictionary]([{
-&"count": 8,
+&"count": 10,
 &"delay": 0.0,
 &"enemy": ExtResource("1_8jm4g"),
 &"interval": 1.2

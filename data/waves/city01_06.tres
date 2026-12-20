@@ -8,19 +8,19 @@
 [resource]
 script = ExtResource("4_qd0sf")
 groups = Array[Dictionary]([{
-&"count": 18,
+&"count": 28,
 &"delay": 0.0,
 &"enemy": ExtResource("1_u7vvt"),
-&"interval": 0.7
+&"interval": 0.5
 }, {
-&"count": 2,
+&"count": 3,
 &"delay": 2.0,
 &"enemy": ExtResource("2_277b2"),
-&"interval": 6.0
+&"interval": 5.0
 }, {
-&"count": 2,
-&"delay": 6.0,
+&"count": 3,
+&"delay": 5.0,
 &"enemy": ExtResource("3_4dwcp"),
-&"interval": 6.0
+&"interval": 5.0
 }])
 bonus = 110

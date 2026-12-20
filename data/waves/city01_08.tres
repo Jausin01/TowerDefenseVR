@@ -2,25 +2,31 @@
 
 [ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_kv8oq"]
 [ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="2_3qmay"]
+[ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="3_3qmay"]
 [ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="3_oaoij"]
 [ext_resource type="Script" path="res://data/defs/wave_def.gd" id="4_pmy4w"]
 
 [resource]
 script = ExtResource("4_pmy4w")
 groups = Array[Dictionary]([{
-&"count": 16,
+&"count": 44,
 &"delay": 0.0,
 &"enemy": ExtResource("1_kv8oq"),
-&"interval": 0.7
+&"interval": 0.4
 }, {
-&"count": 3,
+&"count": 5,
 &"delay": 2.0,
 &"enemy": ExtResource("2_3qmay"),
+&"interval": 4.0
+}, {
+&"count": 3,
+&"delay": 5.0,
+&"enemy": ExtResource("3_3qmay"),
 &"interval": 5.0
 }, {
 &"count": 4,
 &"delay": 4.0,
 &"enemy": ExtResource("3_oaoij"),
-&"interval": 3.5
+&"interval": 4.0
 }])
 bonus = 130

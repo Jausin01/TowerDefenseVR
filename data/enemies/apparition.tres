@@ -6,12 +6,13 @@
 script = ExtResource("1_0r0pr")
 id = &"apparition"
 display_name = "Aparição"
-max_hp = 60.0
+max_hp = 90.0
 speed = 1.5
 leak_damage = 2
 reward = 15
 resistances = Dictionary[int, float]({
-0: 0.5
+0: 0.5,
+2: 0.5
 })
 terror_radius = 4.5
-terror_drain = 20.0
+terror_drain = 30.0

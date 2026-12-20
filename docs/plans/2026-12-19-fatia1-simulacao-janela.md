@@ -387,18 +387,19 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
 | Classe | Custo | Footprint | Alcance | Dano | Tipo | Cooldown | Outros |
 |---|---|---|---|---|---|---|---|
 | Padre das estacas | 200 | 2×2 | 4.5 | 12 | PHYSICAL | 0.8s | caminho 0: dano/alcance; caminho 1: estacas consagradas (HOLY no nível 1) |
-| Bispo do sino | 250 | 2×2 | 3.0 | 0 | PHYSICAL (não usado) | — | não ataca (dano 0 = sem ataque); suporte 25/s no raio 3.5; caminho 0: mais suporte; caminho 1: mais raio de suporte |
-| Incendiária | 300 | 2×2 | 3.5 | 6 | FIRE | 0.5s | splash 1.2 |
+| Bispo do sino | 200 | 2×2 | 3.0 | 0 | PHYSICAL (não usado) | — | não ataca (dano 0 = sem ataque); 200 de coragem; suporte 60/s no raio 4.5; caminho 0: mais suporte; caminho 1: mais raio de suporte |
+| Incendiária | 250 | 2×2 | 3.5 | 7 | FIRE | 0.5s | splash 1.2 |
 
 | Inimigo | HP | Vel. | Vaza | Recompensa | Especial |
 |---|---|---|---|---|---|
 | Carniçal | 30 | 2.5 | 1 | 5 | FIRE ×2 |
-| Demônio encouraçado | 200 | 0.8 | 5 | 25 | PHYSICAL ×0.4, HOLY ×2 |
-| Necromante | 80 | 1.0 | 3 | 20 | levanta corpos (raio 3, a cada 4s) como Carniçal |
-| Aparição | 60 | 1.5 | 2 | 15 | terror raio 4.5 (era 3, mas não alcançava os heróis à beira do caminho), drena 20/s; PHYSICAL ×0.5 |
+| Demônio encouraçado | 260 | 0.8 | 5 | 25 | PHYSICAL ×0.25, HOLY ×2, FIRE ×0.5 |
+| Necromante | 110 | 1.0 | 3 | 20 | levanta corpos (raio 4, a cada 3s) como Carniçal |
+| Aparição | 90 | 1.5 | 2 | 15 | terror raio 4.5, drena 30/s; PHYSICAL ×0.5, FIRE ×0.5 |
 
 - Mapa da Cidade 1: grade 40×24, caminho em S, 4 a 6 áreas de construção, `min_spacing = 1`, 20 vidas e 650 de dinheiro inicial.
 - 10 ondas, introduzindo um inimigo novo a cada 2 ondas.
+- Pânico dura 8 s. O desenho do balanceamento está em `tests/sim/test_balance.gd`: uma classe só perde, o time completo vence com folga, e um time completo descuidado vence quase sempre.
 
 - [x] **Passo 1:** Testes de onda:
   - `StartWave` gera os inimigos nos intervalos certos.

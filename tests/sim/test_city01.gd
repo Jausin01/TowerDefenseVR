@@ -11,26 +11,24 @@ const MAX_TICKS := 30 * 60 * 40
 const BUILD_ORDER: Array[Dictionary] = [
 	{unit = PRIEST, cell = Vector2i(14, 6)},
 	{unit = PRIEST, cell = Vector2i(17, 6)},
-	{unit = PRIEST, cell = Vector2i(23, 6)},
-	{upgrade = 0, path = 1},
 	{unit = PYRO, cell = Vector2i(14, 9)},
+	{upgrade = 0, path = 1},
 	{upgrade = 1, path = 1},
+	{unit = BISHOP, cell = Vector2i(11, 8)},
+	{unit = PRIEST, cell = Vector2i(17, 9)},
+	{upgrade = 4, path = 1},
+	{unit = PYRO, cell = Vector2i(23, 9)},
 	{upgrade = 2, path = 1},
-	{unit = BISHOP, cell = Vector2i(11, 6)},
+	{unit = PRIEST, cell = Vector2i(14, 14)},
+	{upgrade = 6, path = 1},
+	{unit = PYRO, cell = Vector2i(17, 14)},
+	{upgrade = 5, path = 1},
+	{unit = BISHOP, cell = Vector2i(20, 8)},
 	{upgrade = 0, path = 0},
 	{upgrade = 1, path = 0},
-	{unit = PRIEST, cell = Vector2i(14, 14)},
-	{upgrade = 5, path = 1},
-	{unit = PYRO, cell = Vector2i(17, 9)},
-	{upgrade = 3, path = 0},
-	{unit = PRIEST, cell = Vector2i(17, 14)},
 	{upgrade = 7, path = 1},
 	{upgrade = 2, path = 0},
-	{upgrade = 5, path = 0},
-	{upgrade = 0, path = 1},
-	{upgrade = 1, path = 1},
-	{unit = BISHOP, cell = Vector2i(11, 14)},
-	{upgrade = 6, path = 0},
+	{upgrade = 4, path = 1},
 ]
 
 
@@ -106,15 +104,18 @@ func test_same_seed_and_commands_give_same_game() -> void:
 	assert_ne(a.state_hash(), c.state_hash())
 
 
-func test_apparition_threatens_heroes_beside_the_path() -> void:
-	var sim := Simulation.new(load(MAP), 1)
-	sim.apply(Commands.PlaceUnit.new(load(BISHOP), Vector2i(14, 6)))
-	sim.spawn_enemy(load("res://data/enemies/apparition.tres"), 5.0)
-	var lowest := 100.0
-	for i in 30 * 15:
-		sim.step()
-		lowest = minf(lowest, sim.units[0].courage)
-	assert_between(lowest, 1.0, 50.0, "uma assusta bastante, mas sozinha não causa pânico")
+func test_one_apparition_panics_a_lonely_hero_but_not_one_beside_a_bishop() -> void:
+	for has_bishop in [false, true]:
+		var sim := Simulation.new(load(MAP), 1)
+		sim.apply(Commands.PlaceUnit.new(load(PRIEST), Vector2i(14, 6)))
+		if has_bishop:
+			sim.apply(Commands.PlaceUnit.new(load(BISHOP), Vector2i(14, 9)))
+		sim.spawn_enemy(load("res://data/enemies/apparition.tres"), 5.0).hp = 10000.0
+		var panicked := false
+		for i in 30 * 15:
+			sim.step()
+			panicked = panicked or sim.units[0].is_panicking()
+		assert_eq(panicked, not has_bishop)
 
 
 func test_apparitions_cause_panic_without_a_bishop() -> void:

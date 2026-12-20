@@ -9,24 +9,24 @@
 [resource]
 script = ExtResource("5_oju3m")
 groups = Array[Dictionary]([{
-&"count": 24,
+&"count": 60,
 &"delay": 0.0,
 &"enemy": ExtResource("1_lycwa"),
-&"interval": 0.6
+&"interval": 0.35
 }, {
-&"count": 4,
+&"count": 6,
 &"delay": 2.0,
 &"enemy": ExtResource("2_2juja"),
-&"interval": 4.0
+&"interval": 3.5
 }, {
-&"count": 3,
-&"delay": 5.0,
+&"count": 4,
+&"delay": 4.0,
 &"enemy": ExtResource("3_3xorn"),
-&"interval": 5.0
-}, {
-&"count": 3,
-&"delay": 8.0,
-&"enemy": ExtResource("4_wwa6o"),
 &"interval": 4.0
+}, {
+&"count": 6,
+&"delay": 3.0,
+&"enemy": ExtResource("4_wwa6o"),
+&"interval": 3.0
 }])
-bonus = 140
+bonus = 150

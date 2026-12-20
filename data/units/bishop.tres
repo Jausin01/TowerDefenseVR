@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="UnitClassDef" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/portraits/bishop.png" id="portrait"]
 [ext_resource type="Script" path="res://data/defs/unit_class_def.gd" id="1_ux88a"]
 [ext_resource type="Script" path="res://data/defs/upgrade_def.gd" id="2_f6nof"]
+[ext_resource type="Texture2D" path="res://assets/portraits/bishop.png" id="portrait"]
 
 [sub_resource type="Resource" id="Resource_mvuba"]
 script = ExtResource("2_f6nof")
@@ -45,11 +45,12 @@ support_radius_add = 2.0
 script = ExtResource("1_ux88a")
 id = &"bishop"
 display_name = "Bispo do sino"
+cost = 200
 portrait = ExtResource("portrait")
-cost = 250
 attack_range = 3.0
+max_courage = 200.0
 courage_regen = 8.0
-panic_duration = 4.0
-support_radius = 3.5
-support_courage = 25.0
+panic_duration = 8.0
+support_radius = 4.5
+support_courage = 60.0
 upgrade_paths = Array[Array]([[SubResource("Resource_mvuba"), SubResource("Resource_vupps"), SubResource("Resource_43mg2")], [SubResource("Resource_eaio0"), SubResource("Resource_lmx1i"), SubResource("Resource_cqetu")]])

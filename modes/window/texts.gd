@@ -54,10 +54,35 @@ static func describe_unit(unit: UnitState) -> String:
 
 
 static func describe_wave(wave: WaveDef) -> String:
-	var counts := {}
+	var counts: Dictionary[EnemyDef, int] = {}
 	for group in wave.groups:
-		counts[group.enemy.display_name] = counts.get(group.enemy.display_name, 0) + group.count
+		counts[group.enemy] = counts.get(group.enemy, 0) + group.count
 	var lines := PackedStringArray()
-	for enemy_name in counts:
-		lines.append("%d× %s" % [counts[enemy_name], enemy_name])
+	for enemy in counts:
+		lines.append("%d× %s" % [counts[enemy], enemy.display_name])
+		var hint := describe_enemy(enemy)
+		if hint != "":
+			lines.append("   " + hint)
 	return "\n".join(lines)
+
+
+## O que o jogador precisa saber para responder a esse inimigo.
+static func describe_enemy(enemy: EnemyDef) -> String:
+	var weak := PackedStringArray()
+	var strong := PackedStringArray()
+	for type in DAMAGE_TYPES:
+		var multiplier: float = enemy.resistances.get(type, 1.0)
+		if multiplier > 1.0:
+			weak.append(DAMAGE_TYPES[type])
+		elif multiplier < 1.0:
+			strong.append(DAMAGE_TYPES[type])
+	var parts := PackedStringArray()
+	if enemy.terror_radius > 0.0:
+		parts.append("assusta heróis")
+	if not weak.is_empty():
+		parts.append("fraco a " + " e ".join(weak))
+	if not strong.is_empty():
+		parts.append("resiste a " + " e ".join(strong))
+	if enemy.raise_interval > 0.0:
+		parts.append("levanta os mortos")
+	return ", ".join(parts)
