@@ -21,6 +21,7 @@ No Windows o OpenXR fica desligado (`openxr/enabled.windows=false`), para o F5 a
 
 - Partida inteira do dono do projeto, com o óculos na cabeça: 72 fps em todos os segundos das ondas 2 a 10
   (até 33 inimigos). Ele fez os testes pedidos (gatilho, pinça, leitura e YouTube ao lado) e aprovou.
-- Balanceamento: ele venceu com 20 vidas e 9 heróis no máximo, sinal de que as ondas estão fáceis.
+- Ele venceu com 20 vidas e 9 heróis no máximo, o que levou ao rebalanceamento da Cidade 1.
+- Depois do rebalanceamento: 72 fps com 72 inimigos na tela (onda 9). A onda 10 nova só foi medida no PC.
 
 A comparação Mobile x Compatibility não foi feita; com 72 fps estáveis no Mobile, não é urgente.
