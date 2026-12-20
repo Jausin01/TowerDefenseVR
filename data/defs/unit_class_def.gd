@@ -28,3 +28,6 @@ extends Resource
 @export var support_radius := 0.0
 ## Coragem por segundo dada às outras unidades no raio.
 @export var support_courage := 0.0
+
+## Um Array de UpgradeDef por caminho, em ordem de nível.
+@export var upgrade_paths: Array[Array] = []

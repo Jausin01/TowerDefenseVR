@@ -2,6 +2,10 @@ class_name Simulation
 extends RefCounted
 ## Dona de todo o estado da partida. Só muda por apply() e step().
 
+const CORPSE_LIFETIME_S := 8.0
+## Raio mínimo em que um ataque afeta corpos, mesmo sem splash.
+const MIN_IMPACT_RADIUS := 0.5
+
 var map: MapDef
 var path: SimPath
 var rng := RandomNumberGenerator.new()
@@ -11,7 +15,12 @@ var lives: int
 var money: int
 var enemies: Array[EnemyState] = []
 var units: Array[UnitState] = []
+var corpses: Array[CorpseState] = []
 var grid: PlacementGrid
+## O que aconteceu no último tick, para a apresentação desenhar.
+var events: Array[Dictionary] = []
+## Ataques do último tick: {type, pos, radius}.
+var impacts_this_tick: Array[Dictionary] = []
 
 var _next_id := 1
 
@@ -33,7 +42,11 @@ func step() -> void:
 	if is_over():
 		return
 	tick += 1
+	events.clear()
+	impacts_this_tick.clear()
 	_move_enemies()
+	_attack()
+	_resolve_deaths()
 	_check_end()
 
 
@@ -62,6 +75,8 @@ func _execute(command: Commands.Command) -> StringName:
 		return _place_unit(command.class_def, command.cell)
 	if command is Commands.SellUnit:
 		return _sell_unit(command.unit_id)
+	if command is Commands.BuyUpgrade:
+		return _buy_upgrade(command.unit_id, command.path)
 	return &"unknown_command"
 
 
@@ -85,6 +100,21 @@ func _sell_unit(unit_id: int) -> StringName:
 	return &""
 
 
+func _buy_upgrade(unit_id: int, upgrade_path: int) -> StringName:
+	var unit := find_unit(unit_id)
+	if unit == null:
+		return &"no_unit"
+	var upgrade := unit.next_upgrade(upgrade_path)
+	if upgrade == null:
+		return &"maxed"
+	if money < upgrade.cost:
+		return &"no_money"
+	money -= upgrade.cost
+	unit.spent += upgrade.cost
+	unit.upgrades[upgrade_path] += 1
+	return &""
+
+
 func _take_id() -> int:
 	_next_id += 1
 	return _next_id - 1
@@ -99,6 +129,48 @@ func _move_enemies() -> void:
 			lives = maxi(0, lives - enemy.def.leak_damage)
 		else:
 			remaining.append(enemy)
+	enemies = remaining
+
+
+func _attack() -> void:
+	for unit in units:
+		unit.cooldown_ticks = maxi(0, unit.cooldown_ticks - 1)
+		if unit.cooldown_ticks > 0 or unit.stat_damage() <= 0.0:
+			continue
+		var target := Targeting.first_in_range(unit.center(), unit.stat_range(), enemies, path)
+		if target == null:
+			continue
+		unit.cooldown_ticks = maxi(1, roundi(unit.stat_cooldown() * SimTypes.TICK_RATE))
+		_hit(unit, target)
+
+
+func _hit(unit: UnitState, target: EnemyState) -> void:
+	var pos := target.position(path)
+	var splash := unit.stat_splash()
+	var damage := unit.stat_damage()
+	var type := unit.stat_damage_type()
+	for enemy in enemies:
+		if not enemy.alive:
+			continue
+		if enemy == target or (splash > 0.0 and pos.distance_to(enemy.position(path)) <= splash):
+			enemy.hp -= Damage.compute(damage, type, enemy.def)
+			enemy.alive = enemy.hp > 0.0
+	impacts_this_tick.append({type = type, pos = pos, radius = maxf(splash, MIN_IMPACT_RADIUS)})
+	events.append({kind = &"attack", unit_id = unit.id, target_pos = pos})
+
+
+func _resolve_deaths() -> void:
+	var remaining: Array[EnemyState] = []
+	for enemy in enemies:
+		if enemy.alive:
+			remaining.append(enemy)
+			continue
+		var pos := enemy.position(path)
+		money += enemy.def.reward
+		events.append({kind = &"death", enemy_id = enemy.id, pos = pos})
+		if enemy.def.leaves_corpse:
+			var lifetime := roundi(CORPSE_LIFETIME_S * SimTypes.TICK_RATE)
+			corpses.append(CorpseState.new(_take_id(), pos, enemy.distance, lifetime, enemy.def))
 	enemies = remaining
 
 

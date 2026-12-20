@@ -24,10 +24,20 @@ class SellUnit:
 		unit_id = p_unit_id
 
 
+class BuyUpgrade:
+	extends Command
+	var unit_id: int
+	var path: int
+
+	func _init(p_unit_id: int, p_path: int) -> void:
+		unit_id = p_unit_id
+		path = p_path
+
+
 class CommandResult:
 	extends RefCounted
 	var ok: bool
-	## Vazio se ok. Senão: no_money, outside_area, overlap, too_close, no_unit, game_over...
+	## Vazio se ok. Senão: no_money, outside_area, overlap, too_close, no_unit, maxed, wave_running, game_over.
 	var reason: StringName
 
 	func _init(p_reason := &"") -> void:
