@@ -69,6 +69,18 @@ func find_unit(unit_id: int) -> UnitState:
 	return null
 
 
+## Resumo do estado, para conferir que duas partidas iguais dão o mesmo resultado.
+func state_hash() -> int:
+	var data := [tick, state, lives, money, wave_index]
+	for enemy in enemies:
+		data.append([enemy.id, enemy.def.id, enemy.distance, enemy.hp, enemy.raise_ticks])
+	for unit in units:
+		data.append([unit.id, unit.def.id, unit.cell, unit.courage, unit.panic_ticks, unit.cooldown_ticks, unit.upgrades])
+	for corpse in corpses:
+		data.append([corpse.id, corpse.pos, corpse.ticks_left])
+	return data.hash()
+
+
 func spawn_enemy(def: EnemyDef, distance := 0.0) -> EnemyState:
 	var enemy := EnemyState.new(_take_id(), def, distance)
 	enemies.append(enemy)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/risen_ghoul.tres" id="1_i00jr"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="2_1uhsj"]
+
+[resource]
+script = ExtResource("2_1uhsj")
+id = &"necromancer"
+display_name = "Necromante"
+max_hp = 80.0
+leak_damage = 3
+reward = 20
+raise_radius = 3.0
+raise_interval = 4.0
+raised_as = ExtResource("1_i00jr")

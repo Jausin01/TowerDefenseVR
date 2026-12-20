@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_kv8oq"]
+[ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="2_3qmay"]
+[ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="3_oaoij"]
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="4_pmy4w"]
+
+[resource]
+script = ExtResource("4_pmy4w")
+groups = Array[Dictionary]([{
+&"count": 16,
+&"delay": 0.0,
+&"enemy": ExtResource("1_kv8oq"),
+&"interval": 0.7
+}, {
+&"count": 3,
+&"delay": 2.0,
+&"enemy": ExtResource("2_3qmay"),
+&"interval": 5.0
+}, {
+&"count": 4,
+&"delay": 4.0,
+&"enemy": ExtResource("3_oaoij"),
+&"interval": 3.5
+}])
+bonus = 130

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_d2if6"]
+[ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="2_qb1bh"]
+[ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="3_afkhq"]
+[ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="4_xs7qc"]
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="5_nxbul"]
+
+[resource]
+script = ExtResource("5_nxbul")
+groups = Array[Dictionary]([{
+&"count": 36,
+&"delay": 0.0,
+&"enemy": ExtResource("1_d2if6"),
+&"interval": 0.5
+}, {
+&"count": 7,
+&"delay": 2.0,
+&"enemy": ExtResource("2_qb1bh"),
+&"interval": 3.5
+}, {
+&"count": 4,
+&"delay": 5.0,
+&"enemy": ExtResource("3_afkhq"),
+&"interval": 5.0
+}, {
+&"count": 6,
+&"delay": 6.0,
+&"enemy": ExtResource("4_xs7qc"),
+&"interval": 3.5
+}])
+bonus = 200

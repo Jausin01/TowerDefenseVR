@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="1_3u253"]
+
+[resource]
+script = ExtResource("1_3u253")
+id = &"risen_ghoul"
+display_name = "Carniçal reerguido"
+max_hp = 18.0
+speed = 2.0
+reward = 1
+resistances = Dictionary[int, float]({
+2: 2.0
+})
