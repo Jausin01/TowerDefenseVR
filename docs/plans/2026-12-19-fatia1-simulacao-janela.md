@@ -56,6 +56,9 @@ Casos que a spec implica e que nenhum teste "natural" cobre. Cada um tem um test
 
 ## Estrutura de arquivos
 
+> Na prática, o jogo ficou na raiz do repositório, sem a subpasta `game/`, e `range` virou `attack_range`
+> (`range` é uma função da GDScript).
+
 ```
 spike/                          # Task 0, projeto Godot separado e descartável
 game/
@@ -127,14 +130,14 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
   - `enum DamageType { PHYSICAL, HOLY, FIRE }`
   - `enum GameState { BUILDING, WAVE_RUNNING, VICTORY, DEFEAT }`
 
-- [ ] **Passo 1:** Fazer `git init` na raiz. Copiar a spec e este plano para `docs/`. Criar o projeto em `game/` com a versão de Godot anotada na Task 0. Instalar o GUT 9.x em `addons/gut` e o plugin XR.
-- [ ] **Passo 2:** Escrever `run_tests.sh`:
+- [x] **Passo 1:** Fazer `git init` na raiz. Copiar a spec e este plano para `docs/`. Criar o projeto em `game/` com a versão de Godot anotada na Task 0. Instalar o GUT 9.x em `addons/gut` e o plugin XR.
+- [x] **Passo 2:** Escrever `run_tests.sh`:
   ```bash
   godot --headless --path game -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-- [ ] **Passo 3:** Teste `test_smoke.gd`: `assert_eq(SimTypes.TICK_RATE, 30)`.
-- [ ] **Passo 4:** Rodar `./game/run_tests.sh`. Esperado: 1 teste passando e código de saída 0.
-- [ ] **Passo 5:** Commit: `"projeto base, GUT e tipos da simulação"`.
+- [x] **Passo 3:** Teste `test_smoke.gd`: `assert_eq(SimTypes.TICK_RATE, 30)`.
+- [x] **Passo 4:** Rodar `./game/run_tests.sh`. Esperado: 1 teste passando e código de saída 0.
+- [x] **Passo 5:** Commit: `"projeto base, GUT e tipos da simulação"`.
 
 ### Task 2: Caminho, inimigos andando e vidas
 
@@ -163,15 +166,15 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
   - `spawn_enemy(def: EnemyDef, distance := 0.0) -> EnemyState` (usado por testes e pelas ondas)
   - Campos públicos: `lives: int`, `money: int`, `state: SimTypes.GameState`, `tick: int`, `enemies: Array[EnemyState]`
 
-- [ ] **Passo 1:** Testes que falham:
+- [x] **Passo 1:** Testes que falham:
   - `test_path_length`: caminho `[(0,0),(10,0),(10,5)]` → `length() == 15`, e `position_at(12) == Vector2(10,2)`.
   - `test_enemy_moves_speed_per_tick`: speed 3 → depois de 30 `step()`, `distance` ≈ 3.0.
   - `test_leak_reduces_lives`: inimigo com `leak_damage = 2` chega ao fim → `lives` cai 2 e o inimigo sai de `enemies`.
   - `test_defeat_when_lives_zero`: com `lives = 1` e um vazamento → `state == DEFEAT`, e `step()` seguintes não mudam nada.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar. `step()` segue a ordem do tick, com só os passos 2 e 9 por enquanto.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: caminho, movimento e vidas"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar. `step()` segue a ordem do tick, com só os passos 2 e 9 por enquanto.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: caminho, movimento e vidas"`.
 
 ### Task 3: Grade de posicionamento e comandos de colocar/vender
 
@@ -209,7 +212,7 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
 - `PlacementGrid.new(map: MapDef)`: `can_place(cell: Vector2i, footprint: Vector2i, units: Array[UnitState]) -> StringName` (`&""` se ok).
 - `Simulation.apply(cmd) -> CommandResult` e `units: Array[UnitState]`.
 
-- [ ] **Passo 1:** Testes que falham:
+- [x] **Passo 1:** Testes que falham:
   - Colocação válida desconta `cost` e adiciona a unidade.
   - Footprint 2×2 com uma casa fora de `build_areas` → `outside_area`.
   - Footprint sobreposto a outra unidade → `overlap`.
@@ -217,10 +220,10 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
   - Dinheiro insuficiente → `no_money`, e nada muda.
   - Vender → devolve `floor(spent * sell_ratio)` e remove a unidade. Vender id inexistente → `no_unit`.
   - Qualquer comando com `state` VICTORY ou DEFEAT → `game_over`.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar. Os comandos são aplicados imediatamente e todo o estado muda dentro de `Simulation.apply`.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: grade de posicionamento e comandos"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar. Os comandos são aplicados imediatamente e todo o estado muda dentro de `Simulation.apply`.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: grade de posicionamento e comandos"`.
 
 ### Task 4: Dano com tipos e fraquezas
 
@@ -231,14 +234,14 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
 **Interfaces:**
 - `Damage.compute(amount: float, type: SimTypes.DamageType, target: EnemyDef) -> float` (estático), que retorna `amount * target.resistances.get(type, 1.0)`.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - Sem resistência → valor cheio.
   - Demônio com `PHYSICAL: 0.5` e `HOLY: 2.0` → 10 físico vira 5, e 10 sagrado vira 20.
   - Imunidade `0.0` → 0.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: tipos de dano"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: tipos de dano"`.
 
 ### Task 5: Unidades atacam, mortes e recompensa
 
@@ -257,16 +260,16 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
 - Constante: `CORPSE_LIFETIME_S := 8.0`. Campo `Simulation.corpses: Array[CorpseState]`.
 - Sinais de apresentação: `Simulation.events: Array[Dictionary]`, limpo a cada tick, com eventos `{kind: &"attack", unit_id, target_pos}` e `{kind: &"death", enemy_id, pos}`.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - Unidade com cooldown 1s ataca a cada 30 ticks.
   - Escolhe o inimigo mais avançado no alcance e ignora os que estão fora.
   - Splash atinge os dois inimigos próximos e não atinge um terceiro longe.
   - Morte → `money += reward`, e surge um corpo na posição se `leaves_corpse`.
   - **Foco de revisão 1:** duas unidades matam o mesmo inimigo no mesmo tick → a recompensa é paga uma vez e há 1 corpo.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar os passos 4 e 5 da ordem do tick. Os mortos saem de `enemies` só no passo 5.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: ataques, mortes e recompensa"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar os passos 4 e 5 da ordem do tick. Os mortos saem de `enemies` só no passo 5.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: ataques, mortes e recompensa"`.
 
 ### Task 6: Upgrades (2 caminhos × 3 níveis)
 
@@ -285,16 +288,16 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
 - `UnitState`: `stat_damage() -> float`, `stat_range()`, `stat_cooldown()`, `stat_splash()`, `stat_damage_type()`, `stat_support_courage()`, `stat_support_radius()` e `stat_max_courage()`. Calculam a base mais os upgrades comprados.
 - Regra: os níveis de um caminho são comprados em ordem, e os dois caminhos podem subir até 3 sem restrição cruzada. Decisão do Claude, revisável no balanceamento.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - Comprar o nível 1 do caminho 0 desconta o custo, aumenta `spent` e muda `stat_damage()`.
   - Comprar além do nível 3 → `maxed`.
   - Sem dinheiro → `no_money`.
   - Upgrade com `damage_type_override = HOLY` muda o tipo do ataque.
   - Vender depois de upgrades devolve `floor(spent * sell_ratio)`.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar. Todo ataque passa a usar os `stat_*()`.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: upgrades"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar. Todo ataque passa a usar os `stat_*()`.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: upgrades"`.
 
 ### Task 7: Coragem, terror e pânico
 
@@ -314,15 +317,15 @@ Projeto separado em `spike/`. Sem testes automáticos e não é reaproveitado. O
   - Durante o pânico: `panic_ticks` diminui, e a unidade **não ataca** e não dá aura de suporte.
   - Quando o pânico acaba → coragem volta a 50% do máximo.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - Aparição com drain 20/s no raio → coragem 100 chega a 0 em ~5s e a unidade entra em pânico.
   - Em pânico a unidade não ataca. Depois de `panic_duration` volta a atacar com 50% de coragem.
   - Fora do raio, a coragem se recupera até o máximo.
   - Bispo com suporte 25/s ao lado anula drain 20/s.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: coragem e pânico"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: coragem e pânico"`.
 
 ### Task 8: Vender durante pânico e aura (foco de revisão 5)
 
@@ -330,11 +333,11 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
 
 **Arquivos:** testar em `tests/sim/test_sell_edge_cases.gd`. Modificar `sim/simulation.gd` só se algum teste falhar.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - Vender uma unidade em pânico → ok, sem erro, e o dinheiro é devolvido.
   - Vender o Bispo que segurava a coragem de um vizinho sob terror → no tick seguinte o vizinho volta a perder coragem.
-- [ ] **Passo 2:** Rodar. Se algum falhar, corrigir na `Simulation` e rodar de novo até passar.
-- [ ] **Passo 3:** Commit: `"testes: vender durante pânico e aura"`.
+- [x] **Passo 2:** Rodar. Se algum falhar, corrigir na `Simulation` e rodar de novo até passar.
+- [x] **Passo 3:** Commit: `"testes: vender durante pânico e aura"`.
 
 ### Task 9: Corpos e Necromante
 
@@ -351,16 +354,16 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
   - Gera o evento `{kind: &"raise", pos}`.
 - `CorpseSystem.decay(corpses) -> void` (passo 8): `ticks_left -= 1` e remove os que chegam a 0.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - Corpo some depois de `CORPSE_LIFETIME_S`.
   - Ataque de fogo em área destrói o corpo no raio; ataque físico não destrói.
   - Necromante levanta os corpos no raio a cada `raise_interval`.
   - **Foco de revisão 2:** matar um inimigo levantado não gera corpo.
   - **Foco de revisão 3:** corpo atingido por fogo no mesmo tick em que o Necromante levantaria → não é levantado.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"simulação: corpos e necromancia"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"simulação: corpos e necromancia"`.
 
 ### Task 10: Ondas, fluxo da partida e conteúdo da Cidade 1
 
@@ -392,26 +395,26 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
 | Carniçal | 30 | 2.5 | 1 | 5 | FIRE ×2 |
 | Demônio encouraçado | 200 | 0.8 | 5 | 25 | PHYSICAL ×0.4, HOLY ×2 |
 | Necromante | 80 | 1.0 | 3 | 20 | levanta corpos (raio 3, a cada 4s) como Carniçal |
-| Aparição | 60 | 1.5 | 2 | 15 | terror raio 3, drena 20/s; PHYSICAL ×0.5 |
+| Aparição | 60 | 1.5 | 2 | 15 | terror raio 4.5 (era 3, mas não alcançava os heróis à beira do caminho), drena 20/s; PHYSICAL ×0.5 |
 
 - Mapa da Cidade 1: grade 40×24, caminho em S, 4 a 6 áreas de construção, `min_spacing = 1`, 20 vidas e 650 de dinheiro inicial.
 - 10 ondas, introduzindo um inimigo novo a cada 2 ondas.
 
-- [ ] **Passo 1:** Testes de onda:
+- [x] **Passo 1:** Testes de onda:
   - `StartWave` gera os inimigos nos intervalos certos.
   - O bônus é pago ao final da onda.
   - `StartWave` durante uma onda → `wave_running`.
   - Terminar a última onda → `VICTORY`.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar o `WaveRunner` (passo 1 da ordem do tick).
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Criar os `.tres` com o conteúdo da tabela.
-- [ ] **Passo 6:** Testes da Cidade 1:
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar o `WaveRunner` (passo 1 da ordem do tick).
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Criar os `.tres` com o conteúdo da tabela.
+- [x] **Passo 6:** Testes da Cidade 1:
   - Sem nenhuma unidade, rodando as 10 ondas → `DEFEAT`.
   - Uma lista fixa de comandos (posições escolhidas no mapa) → `VICTORY`.
   - **Determinismo:** a mesma lista de comandos com a mesma seed, rodada duas vezes → mesmo `state_hash()`.
-- [ ] **Passo 7:** Rodar todos os testes. Esperado: todos passam.
-- [ ] **Passo 8:** Commit: `"ondas, fluxo da partida e conteúdo da Cidade 1"`.
+- [x] **Passo 7:** Rodar todos os testes. Esperado: todos passam.
+- [x] **Passo 8:** Commit: `"ondas, fluxo da partida e conteúdo da Cidade 1"`.
 
 ### Task 11: SimRunner (tempo, velocidade e pausa)
 
@@ -428,15 +431,15 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
   - `_process` chama `advance(delta)`.
   - A velocidade é estado do runner, não da simulação.
 
-- [ ] **Passo 1:** Testes:
+- [x] **Passo 1:** Testes:
   - 72 chamadas de `advance(1.0/72)` com speed 1 → 30 ticks no total.
   - As mesmas 72 chamadas com speed 2 → 60 ticks.
   - **Foco de revisão 4:** `advance(30.0)` → no máximo 8 ticks, e o acumulador é zerado.
   - Pausado → 0 ticks.
-- [ ] **Passo 2:** Rodar e confirmar que falham.
-- [ ] **Passo 3:** Implementar.
-- [ ] **Passo 4:** Rodar e confirmar que passam.
-- [ ] **Passo 5:** Commit: `"runner da simulação"`.
+- [x] **Passo 2:** Rodar e confirmar que falham.
+- [x] **Passo 3:** Implementar.
+- [x] **Passo 4:** Rodar e confirmar que passam.
+- [x] **Passo 5:** Commit: `"runner da simulação"`.
 
 ### Task 12: Modo janela — visualização do mapa
 

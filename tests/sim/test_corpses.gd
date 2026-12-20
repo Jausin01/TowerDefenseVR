@@ -121,3 +121,11 @@ func test_necromancer_killed_on_the_raise_tick_raises_nothing() -> void:
 	necromancer.alive = false
 	sim.step()
 	assert_eq(_raised().size(), 0)
+
+
+func test_enemy_killed_by_fire_leaves_no_corpse() -> void:
+	_shooter(SimTypes.DamageType.FIRE)
+	sim.spawn_enemy(TestFactory.enemy(0.0, 5.0), 1.0)
+	sim.step()
+	assert_eq(sim.enemies.size(), 0)
+	assert_eq(sim.corpses.size(), 0)

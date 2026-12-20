@@ -13,5 +13,5 @@ reward = 15
 resistances = Dictionary[int, float]({
 0: 0.5
 })
-terror_radius = 3.0
+terror_radius = 4.5
 terror_drain = 20.0

@@ -51,3 +51,13 @@ func test_ticked_is_emitted_for_every_tick() -> void:
 func test_without_simulation_does_nothing() -> void:
 	runner.sim = null
 	assert_eq(runner.advance(1.0), 0)
+
+
+func test_stops_ticking_when_the_match_ends() -> void:
+	runner.sim.lives = 1
+	runner.sim.spawn_enemy(TestFactory.enemy(3.0), 14.95)
+	watch_signals(runner)
+	assert_eq(runner.advance(3.0 / 30.0), 1, "para no meio do lote")
+	assert_eq(runner.advance(1.5 / 30.0), 0)
+	assert_eq(runner.alpha(), 0.0)
+	assert_signal_emit_count(runner, "ticked", 1)

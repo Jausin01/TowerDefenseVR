@@ -104,3 +104,26 @@ func test_same_seed_and_commands_give_same_game() -> void:
 	assert_eq(a.state_hash(), b.state_hash())
 	var c := _play(load(MAP), BUILD_ORDER.slice(0, 3))
 	assert_ne(a.state_hash(), c.state_hash())
+
+
+func test_apparition_threatens_heroes_beside_the_path() -> void:
+	var sim := Simulation.new(load(MAP), 1)
+	sim.apply(Commands.PlaceUnit.new(load(BISHOP), Vector2i(14, 6)))
+	sim.spawn_enemy(load("res://data/enemies/apparition.tres"), 5.0)
+	var lowest := 100.0
+	for i in 30 * 15:
+		sim.step()
+		lowest = minf(lowest, sim.units[0].courage)
+	assert_between(lowest, 1.0, 50.0, "uma assusta bastante, mas sozinha não causa pânico")
+
+
+func test_apparitions_cause_panic_without_a_bishop() -> void:
+	var sim := Simulation.new(load(MAP), 1)
+	sim.apply(Commands.PlaceUnit.new(load(PRIEST), Vector2i(14, 6)))
+	for distance in [5.0, 6.0, 7.0]:
+		sim.spawn_enemy(load("res://data/enemies/apparition.tres"), distance)
+	var panicked := false
+	for i in 30 * 15:
+		sim.step()
+		panicked = panicked or sim.units[0].is_panicking()
+	assert_true(panicked)

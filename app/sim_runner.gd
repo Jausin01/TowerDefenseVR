@@ -27,15 +27,20 @@ func advance(delta: float) -> int:
 	if sim == null or paused:
 		return 0
 	_pending += delta * speed * SimTypes.TICK_RATE
-	var ticks := floori(_pending + EPSILON)
-	_pending = maxf(0.0, _pending - ticks)
-	if ticks > MAX_TICKS_PER_FRAME:
-		ticks = MAX_TICKS_PER_FRAME
+	var due := floori(_pending + EPSILON)
+	_pending = maxf(0.0, _pending - due)
+	if due > MAX_TICKS_PER_FRAME:
+		due = MAX_TICKS_PER_FRAME
 		_pending = 0.0
-	for i in ticks:
+	var done := 0
+	while done < due and not sim.is_over():
 		sim.step()
+		done += 1
 		ticked.emit()
-	return ticks
+	# Sem isto, os eventos do último tick seriam redesenhados na tela final.
+	if sim.is_over():
+		_pending = 0.0
+	return done
 
 
 ## Fração do próximo tick já decorrida, para interpolar posições.
