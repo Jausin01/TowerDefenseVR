@@ -13,3 +13,6 @@ extends Resource
 @export var build_areas: Array[Rect2i] = []
 ## Casas livres obrigatórias entre unidades.
 @export var min_spacing := 1
+
+@export_group("Ondas")
+@export var waves: Array[WaveDef] = []

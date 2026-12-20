@@ -13,6 +13,8 @@ var state := SimTypes.GameState.BUILDING
 var tick := 0
 var lives: int
 var money: int
+## Ondas já concluídas, ou seja, índice da onda atual ou da próxima.
+var wave_index := 0
 var enemies: Array[EnemyState] = []
 var units: Array[UnitState] = []
 var corpses: Array[CorpseState] = []
@@ -23,6 +25,7 @@ var events: Array[Dictionary] = []
 var impacts_this_tick: Array[Dictionary] = []
 
 var _next_id := 1
+var _wave: WaveRunner
 
 
 func _init(p_map: MapDef, rng_seed: int) -> void:
@@ -44,6 +47,7 @@ func step() -> void:
 	tick += 1
 	events.clear()
 	impacts_this_tick.clear()
+	_spawn_wave()
 	_move_enemies()
 	CourageSystem.step(units, enemies, path, events)
 	_attack()
@@ -81,6 +85,8 @@ func _execute(command: Commands.Command) -> StringName:
 		return _sell_unit(command.unit_id)
 	if command is Commands.BuyUpgrade:
 		return _buy_upgrade(command.unit_id, command.path)
+	if command is Commands.StartWave:
+		return _start_wave()
 	return &"unknown_command"
 
 
@@ -121,9 +127,25 @@ func _buy_upgrade(unit_id: int, upgrade_path: int) -> StringName:
 	return &""
 
 
+func _start_wave() -> StringName:
+	if state == SimTypes.GameState.WAVE_RUNNING:
+		return &"wave_running"
+	if wave_index >= map.waves.size():
+		return &"no_wave"
+	_wave = WaveRunner.new(map.waves[wave_index])
+	state = SimTypes.GameState.WAVE_RUNNING
+	return &""
+
+
 func _take_id() -> int:
 	_next_id += 1
 	return _next_id - 1
+
+
+func _spawn_wave() -> void:
+	if state == SimTypes.GameState.WAVE_RUNNING:
+		for def in _wave.step():
+			spawn_enemy(def)
 
 
 func _move_enemies() -> void:
@@ -183,3 +205,8 @@ func _resolve_deaths() -> void:
 func _check_end() -> void:
 	if lives <= 0:
 		state = SimTypes.GameState.DEFEAT
+	elif state == SimTypes.GameState.WAVE_RUNNING and _wave.is_finished() and enemies.is_empty():
+		money += map.waves[wave_index].bonus
+		wave_index += 1
+		var cleared := wave_index >= map.waves.size()
+		state = SimTypes.GameState.VICTORY if cleared else SimTypes.GameState.BUILDING

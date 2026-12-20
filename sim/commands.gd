@@ -34,10 +34,14 @@ class BuyUpgrade:
 		path = p_path
 
 
+class StartWave:
+	extends Command
+
+
 class CommandResult:
 	extends RefCounted
 	var ok: bool
-	## Vazio se ok. Senão: no_money, outside_area, overlap, too_close, no_unit, maxed, wave_running, game_over.
+	## Vazio se ok. Senão: no_money, outside_area, overlap, too_close, no_unit, maxed, wave_running, no_wave, game_over.
 	var reason: StringName
 
 	func _init(p_reason := &"") -> void:
