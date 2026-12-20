@@ -16,6 +16,7 @@ const TOP_HEIGHT := 88.0
 const MESSAGE_SECONDS := 2.5
 
 var _root := Control.new()
+var _side: Control
 var _money: Label
 var _lives: Label
 var _wave: Label
@@ -39,7 +40,7 @@ var _end_text: Label
 
 
 func build(roster: Array[UnitClassDef]) -> void:
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.theme = _create_theme()
 	add_child(_root)
@@ -65,6 +66,10 @@ func message_text() -> String:
 
 func is_end_screen_visible() -> bool:
 	return _end.visible
+
+
+func side_panel_rect() -> Rect2:
+	return _side.get_global_rect()
 
 
 func refresh(sim: Simulation, runner: SimRunner, selected: UnitState, placing: UnitClassDef) -> void:
@@ -124,7 +129,7 @@ func _refresh_end(sim: Simulation) -> void:
 
 func _build_top_bar() -> void:
 	var bar := _panel(_root)
-	bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	bar.offset_right = -SIDE_WIDTH
 	bar.offset_bottom = TOP_HEIGHT
 	var row := HBoxContainer.new()
@@ -143,7 +148,8 @@ func _build_top_bar() -> void:
 
 func _build_side_panel(roster: Array[UnitClassDef]) -> void:
 	var panel := _panel(_root)
-	panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	_side = panel
+	panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	panel.offset_left = -SIDE_WIDTH
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
@@ -214,7 +220,7 @@ func _build_unit_panel(parent: Control) -> void:
 func _build_map_controls() -> void:
 	var box := HBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
-	box.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	box.offset_left = 20
 	box.offset_top = -92
 	box.offset_bottom = -20
@@ -226,7 +232,7 @@ func _build_map_controls() -> void:
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message.add_theme_constant_override("outline_size", 12)
 	_message.add_theme_color_override("font_outline_color", Color("0d0b10"))
-	_message.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_message.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_message.offset_right = -SIDE_WIDTH
 	_message.offset_top = -80
 	_message.offset_bottom = -30
@@ -235,11 +241,11 @@ func _build_map_controls() -> void:
 func _build_end_screen() -> void:
 	_end = ColorRect.new()
 	(_end as ColorRect).color = Color(0.04, 0.03, 0.05, 0.78)
-	_end.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_end.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_end.visible = false
 	_root.add_child(_end)
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_end.add_child(center)
 	var panel := _panel(center)
 	panel.custom_minimum_size = Vector2(720, 0)

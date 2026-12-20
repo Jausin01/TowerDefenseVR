@@ -10,7 +10,8 @@ const ROSTER: Array[UnitClassDef] = [
 const NO_CELL := Vector2i(-1, -1)
 const PITCH := deg_to_rad(58.0)
 const CAMERA_DISTANCE := 60.0
-const MAP_MARGIN := 3.5
+## Casas livres em volta da grade, para caber o portão e a catedral.
+const MAP_MARGIN := 5.5
 const MIN_ZOOM := 0.35
 const ZOOM_STEP := 0.8
 ## Pixels até um clique virar arrasto. Folgado, porque o ponteiro do Quest treme.

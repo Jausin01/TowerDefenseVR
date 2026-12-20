@@ -20,6 +20,8 @@ func setup(unit: UnitState) -> void:
 func update(unit: UnitState, camera_basis: Basis) -> void:
 	_bar.global_basis = camera_basis
 	var ratio := clampf(unit.courage / unit.stat_max_courage(), 0.0, 1.0)
+	# Cheia não diz nada: esconder mantém o campo limpo.
+	_bar.visible = ratio < 0.995
 	_fill.visible = ratio > 0.0
 	_fill.scale.x = maxf(ratio, 0.001)
 	_fill.position.x = -BAR_WIDTH * (1.0 - ratio) / 2.0

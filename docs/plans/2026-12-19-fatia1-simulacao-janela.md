@@ -460,12 +460,12 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
   - Efeito simples para os eventos `attack`, `death` e `raise`.
 - `main.gd`: carrega `city01.tres`, cria `Simulation` e `SimRunner`, e instancia o `WindowMode`.
 
-- [ ] **Passo 1:** Teste de `cell_at_screen` com uma câmera fixa conhecida: centro da tela → casa esperada; fora do plano → `(-1,-1)`.
-- [ ] **Passo 2:** Rodar e confirmar que falha.
-- [ ] **Passo 3:** Implementar.
-- [ ] **Passo 4:** Rodar e confirmar que passa.
-- [ ] **Passo 5:** Verificação manual no editor: rodar `main.tscn` e iniciar uma onda via console ou atalho de debug. Os inimigos andam suave a 60+ fps e os corpos aparecem e somem.
-- [ ] **Passo 6:** Commit: `"modo janela: visualização"`.
+- [x] **Passo 1:** Teste de `cell_at_screen` com uma câmera fixa conhecida: centro da tela → casa esperada; fora do plano → `(-1,-1)`.
+- [x] **Passo 2:** Rodar e confirmar que falha.
+- [x] **Passo 3:** Implementar.
+- [x] **Passo 4:** Rodar e confirmar que passa.
+- [x] **Passo 5:** Verificação manual no editor: rodar `main.tscn` e iniciar uma onda via console ou atalho de debug. Os inimigos andam suave a 60+ fps e os corpos aparecem e somem.
+- [x] **Passo 6:** Commit: `"modo janela: visualização"`.
 
 ### Task 13: Modo janela — HUD e controles
 
@@ -487,16 +487,16 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
 - **Fluxo de selecionar**: clicar numa unidade abre o painel. Clicar no vazio fecha.
 - **Toda ação passa por `Simulation.apply`**. A interface nunca altera o estado direto.
 
-- [ ] **Passo 1:** Implementar o HUD e os fluxos.
-- [ ] **Passo 2:** Verificação manual no editor, só com o mouse e só com o botão esquerdo:
+- [x] **Passo 1:** Implementar o HUD e os fluxos.
+- [x] **Passo 2:** Verificação manual no editor, só com o mouse e só com o botão esquerdo:
   1. Colocar as 3 classes.
   2. Ver os motivos de recusa (fora da área, encostado, sem dinheiro).
   3. Comprar upgrades nos 2 caminhos.
   4. Vender.
   5. Jogar as 10 ondas em 1x e 2x.
   6. Perder uma partida e reiniciar.
-- [ ] **Passo 3:** Rodar `./game/run_tests.sh`. Esperado: todos passam.
-- [ ] **Passo 4:** Commit: `"modo janela: HUD e controles"`.
+- [x] **Passo 3:** Rodar `./game/run_tests.sh`. Esperado: todos passam.
+- [x] **Passo 4:** Commit: `"modo janela: HUD e controles"`.
 
 ### Task 14: Build do jogo como hybrid app no Quest (painel)
 

@@ -130,3 +130,30 @@ func test_wave_is_drawn_and_defeat_can_restart() -> void:
 func test_buttons_are_big_enough() -> void:
 	for button in window.hud.find_children("*", "Button", true, false):
 		assert_gte(button.custom_minimum_size.y, 64.0, button.name)
+
+
+func test_side_panel_fills_the_right_edge() -> void:
+	var screen := window.get_viewport().get_visible_rect().size
+	for selected in [false, true]:
+		if selected:
+			_place_priest()
+			await wait_process_frames(2)
+		var rect := window.hud.side_panel_rect()
+		assert_almost_eq(rect.size.x, Hud.SIDE_WIDTH, 1.0)
+		assert_almost_eq(rect.end.x, screen.x, 1.0)
+		assert_almost_eq(rect.end.y, screen.y, 1.0)
+
+
+func test_texts_stay_inside_their_buttons() -> void:
+	_place_priest()
+	await wait_process_frames(2)
+	for button in window.hud.find_children("*", "Button", true, false):
+		for label in button.find_children("*", "Label", true, false):
+			assert_true(button.get_global_rect().encloses(label.get_global_rect()), label.text)
+
+
+func test_whole_village_is_visible_beside_the_panel() -> void:
+	var screen := window.get_viewport().get_visible_rect().size
+	var free := Rect2(0, Hud.TOP_HEIGHT, screen.x - Hud.SIDE_WIDTH, screen.y - Hud.TOP_HEIGHT)
+	for corner in [Vector3(-2, 0, 0), Vector3(45, 0, 20), Vector3(0, 0, 24), Vector3(40, 0, 0)]:
+		assert_true(free.has_point(window.camera.unproject_position(corner)), str(corner))

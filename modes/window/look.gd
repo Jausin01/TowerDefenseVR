@@ -74,5 +74,8 @@ static func add(parent: Node3D, mesh: Mesh, color: Color, position := Vector3.ZE
 	node.mesh = mesh
 	node.material_override = material(color, unshaded)
 	node.position = position
+	# Barras, luzes e efeitos não fazem sombra.
+	if unshaded:
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(node)
 	return node
