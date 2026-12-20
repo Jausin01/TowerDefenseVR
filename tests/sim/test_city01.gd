@@ -127,3 +127,37 @@ func test_apparitions_cause_panic_without_a_bishop() -> void:
 		sim.step()
 		panicked = panicked or sim.units[0].is_panicking()
 	assert_true(panicked)
+
+
+## Quem ataca precisa cobrir um bom trecho da estrada de qualquer lugar encostado nela.
+func test_attackers_beside_the_road_reach_it() -> void:
+	var map: MapDef = load(MAP)
+	var sim := Simulation.new(map, 1)
+	var road: Array[Vector2] = []
+	for i in int(sim.path.length() / 0.25):
+		road.append(sim.path.position_at(i * 0.25))
+	for file in [PRIEST, PYRO]:
+		var def: UnitClassDef = load(file)
+		var spots := 0
+		var too_short: Array[Vector2i] = []
+		for x in map.grid_size.x:
+			for y in map.grid_size.y:
+				var cell := Vector2i(x, y)
+				if sim.grid.can_place(cell, def.footprint, sim.units) != &"":
+					continue
+				var center := Vector2(cell) + Vector2(def.footprint) / 2.0
+				var nearest := INF
+				var covered := 0.0
+				for point in road:
+					var distance := center.distance_to(point)
+					nearest = minf(nearest, distance)
+					if distance <= def.attack_range:
+						covered += 0.25
+				if nearest > 3.05:
+					continue
+				spots += 1
+				# Na quina de fora de uma curva cobre menos, e tudo bem.
+				if covered < 2.0:
+					too_short.append(cell)
+		assert_gt(spots, 0)
+		assert_eq(too_short.size(), 0, "%s: %d de %d lugares não alcançam" % [def.display_name, too_short.size(), spots])

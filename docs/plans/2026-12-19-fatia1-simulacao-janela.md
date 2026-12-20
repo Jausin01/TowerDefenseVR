@@ -388,7 +388,7 @@ Separada por ser um cruzamento das Tasks 3, 6 e 7.
 |---|---|---|---|---|---|---|---|
 | Padre das estacas | 200 | 2×2 | 4.5 | 12 | PHYSICAL | 0.8s | caminho 0: dano/alcance; caminho 1: estacas consagradas (HOLY no nível 1) |
 | Bispo do sino | 250 | 2×2 | 3.0 | 0 | PHYSICAL (não usado) | — | não ataca (dano 0 = sem ataque); suporte 25/s no raio 3.5; caminho 0: mais suporte; caminho 1: mais raio de suporte |
-| Incendiária | 300 | 2×2 | 2.5 | 6 | FIRE | 0.5s | splash 1.2 |
+| Incendiária | 300 | 2×2 | 3.5 | 6 | FIRE | 0.5s | splash 1.2 |
 
 | Inimigo | HP | Vel. | Vaza | Recompensa | Especial |
 |---|---|---|---|---|---|
