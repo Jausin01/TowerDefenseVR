@@ -14,3 +14,8 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Quest: gerados ou baixados (ver docs/quest.md)
+/android/
+/build/
+/addons/godotopenxrvendors/

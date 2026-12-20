@@ -40,4 +40,14 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+
+[xr]
+
+openxr/enabled=true
+openxr/enabled.windows=false
+openxr/startup_alert=false
+shaders/enabled=true
+hybrid_app/enabled=true
+hybrid_app/launch_mode=1

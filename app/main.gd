@@ -12,6 +12,8 @@ var sim: Simulation
 
 func _ready() -> void:
 	window_mode.hud.restart_pressed.connect(start_match)
+	if OS.has_feature("android") and OS.is_debug_build():
+		add_child(PerfLog.new(self))
 	start_match()
 
 
