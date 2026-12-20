@@ -12,9 +12,9 @@ groups = Array[Dictionary]([{
 &"enemy": ExtResource("1_ppnl3"),
 &"interval": 0.7
 }, {
-&"count": 3,
+&"count": 2,
 &"delay": 3.0,
 &"enemy": ExtResource("2_qydf2"),
-&"interval": 5.0
+&"interval": 6.0
 }])
 bonus = 90

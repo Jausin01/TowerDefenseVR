@@ -59,6 +59,7 @@ func test_no_money_changes_nothing() -> void:
 func test_sell_refunds_and_removes() -> void:
 	unit.cost = 125
 	_place(Vector2i(0, 2))
+	sim.units[0].can_undo = false # já passou uma onda
 	assert_true(sim.apply(Commands.SellUnit.new(sim.units[0].id)).ok)
 	assert_eq(sim.money, 1000 - 125 + 87)
 	assert_eq(sim.units.size(), 0)

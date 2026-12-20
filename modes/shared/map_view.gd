@@ -7,9 +7,16 @@ const PATH_WIDTH := 2.0
 var _grid_lines: MeshInstance3D
 
 
-func setup(map: MapDef) -> void:
+## Com on_table, o chão é uma base do tamanho da maquete em vez de ir até o horizonte.
+func setup(map: MapDef, on_table := false) -> void:
 	var size := Vector2(map.grid_size)
-	Look.add(self, Look.box(Vector3(size.x + 60, 0.2, size.y + 60)), Color("20262b"), Vector3(size.x / 2, -0.1, size.y / 2))
+	if on_table:
+		var base := TableBoard.AREA
+		var center := base.get_center()
+		Look.add(self, Look.box(Vector3(base.size.x, 0.6, base.size.y)), Color("2a3036"), Vector3(center.x, -0.3, center.y))
+		Look.add(self, Look.box(Vector3(base.size.x + 0.8, 0.5, base.size.y + 0.8)), Color("4a3826"), Vector3(center.x, -0.45, center.y))
+	else:
+		Look.add(self, Look.box(Vector3(size.x + 60, 0.2, size.y + 60)), Color("20262b"), Vector3(size.x / 2, -0.1, size.y / 2))
 	_build_path(map.path_points)
 	for area in map.build_areas:
 		_build_area(area)

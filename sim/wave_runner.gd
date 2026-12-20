@@ -12,6 +12,17 @@ func _init(wave: WaveDef) -> void:
 	_spawned.resize(wave.groups.size())
 
 
+func to_dict() -> Dictionary:
+	return {tick = _tick, spawned = _spawned}
+
+
+static func from_dict(data: Dictionary, wave: WaveDef) -> WaveRunner:
+	var runner := WaveRunner.new(wave)
+	runner._tick = data.tick
+	runner._spawned = data.spawned.duplicate()
+	return runner
+
+
 func step() -> Array[EnemyDef]:
 	var spawns: Array[EnemyDef] = []
 	for i in _wave.groups.size():

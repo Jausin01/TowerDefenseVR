@@ -6,7 +6,7 @@ extends Node3D
 func stake(from: Vector3, to: Vector3, holy: bool) -> void:
 	var node := Look.add(self, Look.box(Vector3(0.14, 0.14, 0.9)), Color("ffe9a8") if holy else Color("c98f55"), from, true)
 	if from.distance_squared_to(to) > 0.01:
-		node.look_at_from_position(from, to)
+		node.basis = Basis.looking_at(to - from)
 	var tween := node.create_tween()
 	tween.tween_property(node, "position", to, 0.09)
 	tween.tween_callback(node.queue_free)

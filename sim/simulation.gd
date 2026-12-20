@@ -5,6 +5,8 @@ extends RefCounted
 const CORPSE_LIFETIME_S := 8.0
 ## Raio mínimo em que um ataque afeta corpos, mesmo sem splash.
 const MIN_IMPACT_RADIUS := 0.5
+## Aumente ao mudar o que to_dict() guarda. Partidas de outra versão são descartadas.
+const SAVE_VERSION := 2
 
 var map: MapDef
 var path: SimPath
@@ -81,6 +83,64 @@ func state_hash() -> int:
 	return data.hash()
 
 
+## Tudo o que é preciso para continuar a partida exatamente de onde parou.
+func to_dict() -> Dictionary:
+	return {
+		version = SAVE_VERSION,
+		map = map.resource_path,
+		rng_seed = rng.seed,
+		rng_state = rng.state,
+		state = state,
+		tick = tick,
+		lives = lives,
+		money = money,
+		wave_index = wave_index,
+		next_id = _next_id,
+		wave = _wave.to_dict() if state == SimTypes.GameState.WAVE_RUNNING else {},
+		enemies = enemies.map(func(enemy: EnemyState) -> Dictionary: return enemy.to_dict()),
+		units = units.map(func(unit: UnitState) -> Dictionary: return unit.to_dict()),
+		corpses = corpses.map(func(corpse: CorpseState) -> Dictionary: return corpse.to_dict()),
+	}
+
+
+## A partida guardada por to_dict(), ou null se os dados não servem.
+static func from_dict(data: Dictionary) -> Simulation:
+	if not _can_restore(data):
+		return null
+	var sim := Simulation.new(load(data.map), data.rng_seed)
+	sim.rng.state = data.rng_state
+	sim.state = data.state
+	sim.tick = data.tick
+	sim.lives = data.lives
+	sim.money = data.money
+	sim.wave_index = data.wave_index
+	sim._next_id = data.next_id
+	if sim.state == SimTypes.GameState.WAVE_RUNNING:
+		sim._wave = WaveRunner.from_dict(data.wave, sim.map.waves[sim.wave_index])
+	for item in data.enemies:
+		sim.enemies.append(EnemyState.from_dict(item))
+	for item in data.units:
+		sim.units.append(UnitState.from_dict(item))
+	for item in data.corpses:
+		sim.corpses.append(CorpseState.from_dict(item))
+	return sim
+
+
+static func _can_restore(data: Dictionary) -> bool:
+	if data.get("version") != SAVE_VERSION:
+		return false
+	if not data.has_all(["map", "rng_seed", "rng_state", "state", "tick", "lives", "money", "wave_index",
+			"next_id", "wave", "enemies", "units", "corpses"]):
+		return false
+	var paths: Array = [data.map]
+	for item in data.enemies + data.units:
+		paths.append(item.get("def", ""))
+	for item in data.corpses:
+		paths.append(item.get("source", ""))
+	# Só dados do jogo: um arquivo salvo não pode mandar carregar outra coisa.
+	return paths.all(func(path: String) -> bool: return path.begins_with("res://data/") and ResourceLoader.exists(path))
+
+
 func spawn_enemy(def: EnemyDef, distance := 0.0) -> EnemyState:
 	var enemy := EnemyState.new(_take_id(), def, distance)
 	enemies.append(enemy)
@@ -109,7 +169,9 @@ func _place_unit(def: UnitClassDef, cell: Vector2i) -> StringName:
 	if reason != &"":
 		return reason
 	money -= def.cost
-	units.append(UnitState.new(_take_id(), def, cell))
+	var unit := UnitState.new(_take_id(), def, cell)
+	unit.can_undo = state == SimTypes.GameState.BUILDING
+	units.append(unit)
 	return &""
 
 
@@ -146,6 +208,8 @@ func _start_wave() -> StringName:
 		return &"no_wave"
 	_wave = WaveRunner.new(map.waves[wave_index])
 	state = SimTypes.GameState.WAVE_RUNNING
+	for unit in units:
+		unit.can_undo = false
 	return &""
 
 

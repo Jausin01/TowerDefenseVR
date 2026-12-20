@@ -1,0 +1,83 @@
+keys,en,pt_BR,es,fr
+UNIT_PRIEST,Stake Priest,Padre das estacas,Cura de las estacas,Prêtre aux pieux
+UNIT_BISHOP,Bell Bishop,Bispo do sino,Obispo de la campana,Évêque à la cloche
+UNIT_PYRO,Firebrand,Incendiária,Incendiaria,Incendiaire
+ROLE_PRIEST,"Single target, long range","Alvo único, longe","Un solo objetivo, lejos","Cible unique, de loin"
+ROLE_BISHOP,Gives allies courage,Dá coragem aos aliados,Da valor a los aliados,Donne courage aux alliés
+ROLE_PYRO,"Area, burns corpses","Área, queima corpos","Área, quema cadáveres","Zone, brûle les cadavres"
+UP_STEADY_HANDS,Steady Hands,Mãos firmes,Manos firmes,Mains sûres
+UP_HEAVY_CROSSBOW,Heavy Crossbow,Besta pesada,Ballesta pesada,Arbalète lourde
+UP_VETERAN_HUNTER,Veteran Hunter,Caçador veterano,Cazador veterano,Chasseur vétéran
+UP_CONSECRATED_STAKES,Consecrated Stakes,Estacas consagradas,Estacas consagradas,Pieux consacrés
+UP_HOLY_WATER,Holy Water,Água benta,Agua bendita,Eau bénite
+UP_MARTYR_STAKE,Martyr's Stake,Estaca do mártir,Estaca del mártir,Pieu du martyr
+UP_BRONZE_BELL,Bronze Bell,Sino de bronze,Campana de bronce,Cloche de bronze
+UP_CANTICLE,Canticle,Cântico,Cántico,Cantique
+UP_CATHEDRAL_VOICE,Voice of the Cathedral,Voz da catedral,Voz de la catedral,Voix de la cathédrale
+UP_LONG_PEAL,Long Peal,Repique longo,Repique largo,Longue volée
+UP_BELL_TOWER,Bell Tower,Torre sineira,Campanario,Clocher
+UP_SAINTS_TOLL,Toll of the Saints,Dobre dos santos,Toque de los santos,Glas des saints
+UP_BIGGER_TANK,Bigger Tank,Tanque maior,Tanque más grande,Grand réservoir
+UP_WIDE_NOZZLE,Wide Nozzle,Bico largo,Boquilla ancha,Buse large
+UP_SEA_OF_FLAMES,Sea of Flames,Mar de chamas,Mar de llamas,Mer de flammes
+UP_BRIMSTONE_FLAME,Brimstone Flame,Chama de enxofre,Llama de azufre,Flamme de soufre
+UP_BLACK_OIL,Black Oil,Óleo negro,Aceite negro,Huile noire
+UP_JUDGMENT_FIRE,Judgment Fire,Fogo do juízo,Fuego del juicio,Feu du jugement
+ENEMY_GHOUL,Ghoul,Carniçal,Necrófago,Goule
+ENEMY_RISEN_GHOUL,Risen Ghoul,Carniçal reerguido,Necrófago alzado,Goule relevée
+ENEMY_ARMORED_DEMON,Armored Demon,Demônio encouraçado,Demonio acorazado,Démon cuirassé
+ENEMY_NECROMANCER,Necromancer,Necromante,Nigromante,Nécromancien
+ENEMY_APPARITION,Apparition,Aparição,Aparición,Apparition
+MAP_CITY01,Walled Town,Vila murada,Villa amurallada,Bourg fortifié
+DAMAGE_PHYSICAL,physical damage,dano físico,daño físico,dégâts physiques
+DAMAGE_HOLY,holy damage,dano sagrado,daño sagrado,dégâts sacrés
+DAMAGE_FIRE,fire damage,dano de fogo,daño de fuego,dégâts de feu
+WEAK_PHYSICAL,physical,físico,lo físico,aux coups
+WEAK_HOLY,holy,sagrado,lo sagrado,au sacré
+WEAK_FIRE,fire,fogo,el fuego,au feu
+RESIST_PHYSICAL,physical,físico,lo físico,aux coups
+RESIST_HOLY,holy,sagrado,lo sagrado,au sacré
+RESIST_FIRE,fire,fogo,el fuego,au feu
+HINT_WEAK,weak to %s,fraco a %s,débil ante %s,vulnérable %s
+HINT_RESIST,resists %s,resiste a %s,resiste %s,résiste %s
+HINT_TERROR,frightens heroes,assusta heróis,asusta a los héroes,effraie les héros
+HINT_RAISE,raises the dead,levanta os mortos,levanta a los muertos,relève les morts
+LIST_AND, and , e , y , et 
+STAT_DAMAGE,+%s damage,+%s dano,+%s daño,+%s dégâts
+STAT_RANGE,+%s range,+%s alcance,+%s alcance,+%s portée
+STAT_SPLASH,+%s area,+%s área,+%s área,+%s zone
+STAT_FASTER,attacks %d%% faster,ataca %d%% mais rápido,ataca un %d%% más rápido,attaque %d%% plus vite
+STAT_COURAGE_RATE,+%s courage/s,+%s coragem/s,+%s valor/s,+%s courage/s
+STAT_BELL_RADIUS,+%s bell radius,+%s raio do sino,+%s radio de campana,+%s rayon de cloche
+STAT_MAX_COURAGE,+%s max courage,+%s coragem máxima,+%s valor máximo,+%s courage max
+DESC_ATTACKER,%s %s · range %s,%s %s · alcance %s,%s %s · alcance %s,%s %s · portée %s
+DESC_SUPPORT,%s courage/s · radius %s,%s coragem/s · raio %s,%s valor/s · radio %s,%s courage/s · rayon %s
+REFUSE_NO_MONEY,Not enough gold,Ouro insuficiente,Oro insuficiente,Pas assez d'or
+REFUSE_OUTSIDE,You can only build on marked areas,Só dá para construir nas áreas marcadas,Solo puedes construir en las zonas marcadas,On ne bâtit que sur les zones marquées
+REFUSE_OVERLAP,There is already a hero here,Já existe um herói aqui,Ya hay un héroe aquí,Il y a déjà un héros ici
+REFUSE_TOO_CLOSE,Too close to another hero,Perto demais de outro herói,Demasiado cerca de otro héroe,Trop près d'un autre héros
+REFUSE_MAXED,This path is already maxed,Este caminho já está no máximo,Esta mejora ya está al máximo,Cette voie est déjà au maximum
+REFUSE_WAVE_RUNNING,The wave has already started,A onda já começou,La oleada ya empezó,La vague a déjà commencé
+UI_GOLD,Gold,Ouro,Oro,Or
+UI_LIVES,Lives,Vidas,Vidas,Vies
+UI_WAVE,Wave,Onda,Oleada,Vague
+UI_HEROES,Heroes,Heróis,Héroes,Héros
+UI_THIS_WAVE,This wave,Nesta onda,En esta oleada,Dans cette vague
+UI_PAUSE,Pause,Pausar,Pausar,Pause
+UI_RESUME,Resume,Continuar,Continuar,Reprendre
+UI_START_WAVE,Start wave %d,Iniciar onda %d,Iniciar oleada %d,Lancer la vague %d
+UI_WAVE_RUNNING,Wave in progress,Onda em andamento,Oleada en curso,Vague en cours
+UI_COURAGE,Courage %d / %d,Coragem %d / %d,Valor %d / %d,Courage %d / %d
+UI_PANIC,PANICKING,EM PÂNICO,EN PÁNICO,EN PANIQUE
+UI_MAX_LEVEL,Max level,Nível máximo,Nivel máximo,Niveau maximum
+UI_SELL,Sell for %d,Vender por %d,Vender por %d,Vendre pour %d
+UI_RESTART,Restart,Reiniciar,Reiniciar,Recommencer
+UI_LANGUAGE,Language,Idioma,Idioma,Langue
+UI_CLOSE,Close,Fechar,Cerrar,Fermer
+UI_PLAY_TABLE,Play on the table,Jogar na mesa,Jugar en la mesa,Jouer sur la table
+UI_BACK_WINDOW,Back to window,Voltar à janela,Volver a la ventana,Revenir à la fenêtre
+UI_BRING_CLOSER,Bring closer,Trazer para perto,Acercar,Rapprocher
+END_VICTORY,The city held,A cidade resistiu,La ciudad resistió,La ville a tenu
+END_DEFEAT,The city has fallen,A cidade caiu,La ciudad cayó,La ville est tombée
+END_VICTORY_TEXT,All %d waves beaten. Lives left: %d.,As %d ondas foram vencidas. Vidas restantes: %d.,Las %d oleadas fueron vencidas. Vidas restantes: %d.,Les %d vagues ont été vaincues. Vies restantes : %d.
+END_DEFEAT_TEXT,The monsters reached the cathedral in wave %d.,Os monstros chegaram à catedral na onda %d.,Los monstruos llegaron a la catedral en la oleada %d.,Les monstres ont atteint la cathédrale à la vague %d.

@@ -13,12 +13,12 @@ var _alert: Label3D
 func setup(unit: UnitState) -> void:
 	position = Vector3(unit.center().x, 0.05, unit.center().y)
 	add_child(_body)
-	_build_body(unit.def.id)
+	build_body(_body, unit.def.id)
 	_build_bar()
 
 
 func update(unit: UnitState, camera_basis: Basis) -> void:
-	_bar.global_basis = camera_basis
+	_bar.basis = camera_basis
 	var ratio := clampf(unit.courage / unit.stat_max_courage(), 0.0, 1.0)
 	# Cheia não diz nada: esconder mantém o campo limpo.
 	_bar.visible = ratio < 0.995
@@ -37,25 +37,26 @@ func face(target: Vector2) -> void:
 		_body.rotation.y = atan2(delta.x, delta.y)
 
 
-func _build_body(id: StringName) -> void:
+## Usado também para as peças da bandeja.
+static func build_body(body: Node3D, id: StringName) -> void:
 	var color: Color = Look.UNITS.get(id, Look.BONE)
-	Look.add(_body, Look.cylinder(0.95, 0.95, 0.08), color.darkened(0.45))
-	Look.add(_body, Look.cylinder(0.62, 0.34, 1.3), color, Vector3(0, 0.7, 0))
-	Look.add(_body, Look.sphere(0.3), Color("c9a088"), Vector3(0, 1.6, 0))
+	Look.add(body, Look.cylinder(0.95, 0.95, 0.08), color.darkened(0.45))
+	Look.add(body, Look.cylinder(0.62, 0.34, 1.3), color, Vector3(0, 0.7, 0))
+	Look.add(body, Look.sphere(0.3), Color("c9a088"), Vector3(0, 1.6, 0))
 	match id:
 		&"priest":
-			Look.add(_body, Look.box(Vector3(0.3, 1.2, 0.1)), Look.BONE, Vector3(0, 0.7, 0.5)).rotation.x = -0.2
-			Look.add(_body, Look.cylinder(0.33, 0.24, 0.22), Color("1d1a22"), Vector3(0, 1.82, -0.02))
-			var stake := Look.add(_body, Look.cylinder(0.07, 0.0, 0.9), Color("a5723f"), Vector3(0.6, 1.0, 0.35))
+			Look.add(body, Look.box(Vector3(0.3, 1.2, 0.1)), Look.BONE, Vector3(0, 0.7, 0.5)).rotation.x = -0.2
+			Look.add(body, Look.cylinder(0.33, 0.24, 0.22), Color("1d1a22"), Vector3(0, 1.82, -0.02))
+			var stake := Look.add(body, Look.cylinder(0.07, 0.0, 0.9), Color("a5723f"), Vector3(0.6, 1.0, 0.35))
 			stake.rotation.x = PI / 2
 		&"bishop":
-			Look.add(_body, Look.box(Vector3(0.26, 1.2, 0.1)), Color("8f2320"), Vector3(0, 0.7, 0.5)).rotation.x = -0.2
-			Look.add(_body, Look.cylinder(0.3, 0.06, 0.75), Look.BONE, Vector3(0, 2.1, 0))
-			Look.add(_body, Look.cylinder(0.32, 0.14, 0.45), Look.BRASS, Vector3(0.7, 0.75, 0.2))
+			Look.add(body, Look.box(Vector3(0.26, 1.2, 0.1)), Color("8f2320"), Vector3(0, 0.7, 0.5)).rotation.x = -0.2
+			Look.add(body, Look.cylinder(0.3, 0.06, 0.75), Look.BONE, Vector3(0, 2.1, 0))
+			Look.add(body, Look.cylinder(0.32, 0.14, 0.45), Look.BRASS, Vector3(0.7, 0.75, 0.2))
 		&"pyro":
-			Look.add(_body, Look.cylinder(0.26, 0.26, 0.85), Color("7d1f18"), Vector3(0, 1.0, -0.55))
-			Look.add(_body, Look.sphere(0.32), Color("1d1a22"), Vector3(0, 1.68, -0.08))
-			var nozzle := Look.add(_body, Look.cylinder(0.08, 0.17, 1.0), Look.BRASS, Vector3(0.5, 0.95, 0.5))
+			Look.add(body, Look.cylinder(0.26, 0.26, 0.85), Color("7d1f18"), Vector3(0, 1.0, -0.55))
+			Look.add(body, Look.sphere(0.32), Color("1d1a22"), Vector3(0, 1.68, -0.08))
+			var nozzle := Look.add(body, Look.cylinder(0.08, 0.17, 1.0), Look.BRASS, Vector3(0.5, 0.95, 0.5))
 			nozzle.rotation.x = PI / 2
 
 

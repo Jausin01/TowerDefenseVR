@@ -6,40 +6,40 @@
 
 [sub_resource type="Resource" id="Resource_nb0ap"]
 script = ExtResource("2_o31s0")
-display_name = "Mãos firmes"
+display_name = "UP_STEADY_HANDS"
 cost = 120
 damage_add = 5.0
 range_add = 0.5
 
 [sub_resource type="Resource" id="Resource_4pqa4"]
 script = ExtResource("2_o31s0")
-display_name = "Besta pesada"
+display_name = "UP_HEAVY_CROSSBOW"
 cost = 220
 damage_add = 8.0
 range_add = 0.5
 
 [sub_resource type="Resource" id="Resource_5pxbr"]
 script = ExtResource("2_o31s0")
-display_name = "Caçador veterano"
+display_name = "UP_VETERAN_HUNTER"
 cost = 450
 damage_add = 10.0
 cooldown_mult = 0.7
 
 [sub_resource type="Resource" id="Resource_eyaip"]
 script = ExtResource("2_o31s0")
-display_name = "Estacas consagradas"
+display_name = "UP_CONSECRATED_STAKES"
 cost = 200
 damage_type_override = 1
 
 [sub_resource type="Resource" id="Resource_qc4mx"]
 script = ExtResource("2_o31s0")
-display_name = "Água benta"
+display_name = "UP_HOLY_WATER"
 cost = 250
 damage_add = 7.0
 
 [sub_resource type="Resource" id="Resource_6sdpx"]
 script = ExtResource("2_o31s0")
-display_name = "Estaca do mártir"
+display_name = "UP_MARTYR_STAKE"
 cost = 500
 damage_add = 15.0
 max_courage_add = 50.0
@@ -47,7 +47,7 @@ max_courage_add = 50.0
 [resource]
 script = ExtResource("1_hp4xu")
 id = &"priest"
-display_name = "Padre das estacas"
+display_name = "UNIT_PRIEST"
 cost = 200
 portrait = ExtResource("portrait")
 attack_range = 4.5

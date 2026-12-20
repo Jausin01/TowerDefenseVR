@@ -102,6 +102,25 @@ func test_range_and_cooldown_upgrades_affect_combat() -> void:
 func test_sell_refunds_upgrades() -> void:
 	var unit := TestFactory.place(sim, def, Vector2i(0, 2))
 	_buy(unit, 0)
+	unit.can_undo = false
 	sim.money = 0
 	sim.apply(Commands.SellUnit.new(unit.id))
 	assert_eq(sim.money, 105)
+
+
+func test_selling_before_the_wave_starts_returns_everything() -> void:
+	var sim := Simulation.new(load("res://data/maps/city01.tres"), 1)
+	var before := sim.money
+	sim.apply(Commands.PlaceUnit.new(load("res://data/units/priest.tres"), Vector2i(14, 6)))
+	sim.apply(Commands.SellUnit.new(sim.units[0].id))
+	assert_eq(sim.money, before)
+
+
+func test_selling_after_a_wave_costs_part_of_the_price() -> void:
+	var sim := Simulation.new(load("res://data/maps/city01.tres"), 1)
+	var priest: UnitClassDef = load("res://data/units/priest.tres")
+	sim.apply(Commands.PlaceUnit.new(priest, Vector2i(14, 6)))
+	sim.apply(Commands.StartWave.new())
+	assert_eq(sim.units[0].sell_value(), 140)
+	sim.apply(Commands.PlaceUnit.new(priest, Vector2i(17, 6)))
+	assert_eq(sim.units[1].sell_value(), 140, "no meio da onda não há arrependimento de graça")

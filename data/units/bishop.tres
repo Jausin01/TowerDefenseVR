@@ -6,45 +6,45 @@
 
 [sub_resource type="Resource" id="Resource_mvuba"]
 script = ExtResource("2_f6nof")
-display_name = "Sino de bronze"
+display_name = "UP_BRONZE_BELL"
 cost = 120
 support_courage_add = 10.0
 
 [sub_resource type="Resource" id="Resource_vupps"]
 script = ExtResource("2_f6nof")
-display_name = "Cântico"
+display_name = "UP_CANTICLE"
 cost = 200
 support_courage_add = 15.0
 
 [sub_resource type="Resource" id="Resource_43mg2"]
 script = ExtResource("2_f6nof")
-display_name = "Voz da catedral"
+display_name = "UP_CATHEDRAL_VOICE"
 cost = 400
 support_courage_add = 25.0
 max_courage_add = 50.0
 
 [sub_resource type="Resource" id="Resource_eaio0"]
 script = ExtResource("2_f6nof")
-display_name = "Repique longo"
+display_name = "UP_LONG_PEAL"
 cost = 120
 support_radius_add = 1.0
 
 [sub_resource type="Resource" id="Resource_lmx1i"]
 script = ExtResource("2_f6nof")
-display_name = "Torre sineira"
+display_name = "UP_BELL_TOWER"
 cost = 200
 support_radius_add = 1.5
 
 [sub_resource type="Resource" id="Resource_cqetu"]
 script = ExtResource("2_f6nof")
-display_name = "Dobre dos santos"
+display_name = "UP_SAINTS_TOLL"
 cost = 400
 support_radius_add = 2.0
 
 [resource]
 script = ExtResource("1_ux88a")
 id = &"bishop"
-display_name = "Bispo do sino"
+display_name = "UNIT_BISHOP"
 cost = 200
 portrait = ExtResource("portrait")
 attack_range = 3.0

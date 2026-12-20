@@ -6,9 +6,9 @@
 [resource]
 script = ExtResource("2_1uhsj")
 id = &"necromancer"
-display_name = "Necromante"
+display_name = "ENEMY_NECROMANCER"
 max_hp = 110.0
-leak_damage = 3
+leak_damage = 2
 reward = 20
 raise_radius = 4.0
 raise_interval = 3.0

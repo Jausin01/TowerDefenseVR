@@ -32,6 +32,11 @@ common/auto_focus_strategy=1
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/texts.en.translation", "res://translations/texts.pt_BR.translation", "res://translations/texts.es.translation", "res://translations/texts.fr.translation")
+locale/fallback="en"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -48,6 +53,10 @@ lights_and_shadows/multi_bounce_occlusion/enabled=true
 openxr/enabled=true
 openxr/enabled.windows=false
 openxr/startup_alert=false
+openxr/reference_space=2
+openxr/extensions/hand_tracking=true
+openxr/extensions/hand_interaction_profile=true
+openxr/extensions/meta/passthrough=true
 shaders/enabled=true
 hybrid_app/enabled=true
 hybrid_app/launch_mode=1

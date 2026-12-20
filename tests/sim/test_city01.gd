@@ -57,7 +57,7 @@ func test_map_is_well_formed() -> void:
 	var map: MapDef = load(MAP)
 	assert_eq(map.waves.size(), 10)
 	assert_eq(map.starting_lives, 20)
-	assert_eq(map.starting_money, 650)
+	assert_eq(map.starting_money, 700)
 	assert_between(map.build_areas.size(), 4, 6)
 	var path := SimPath.new(map.path_points)
 	for area in map.build_areas:

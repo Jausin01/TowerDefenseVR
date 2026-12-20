@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_tiw72")
 id = &"ghoul"
-display_name = "Carniçal"
+display_name = "ENEMY_GHOUL"
 max_hp = 30.0
 speed = 2.5
 reward = 5

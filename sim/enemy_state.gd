@@ -27,3 +27,15 @@ func position(path: SimPath) -> Vector2:
 
 func reset_raise_timer() -> void:
 	raise_ticks = roundi(def.raise_interval * SimTypes.TICK_RATE)
+
+
+func to_dict() -> Dictionary:
+	return {id = id, def = def.resource_path, hp = hp, distance = distance, is_raised = is_raised, raise_ticks = raise_ticks}
+
+
+static func from_dict(data: Dictionary) -> EnemyState:
+	var enemy := EnemyState.new(data.id, load(data.def), data.distance)
+	enemy.hp = data.hp
+	enemy.is_raised = data.is_raised
+	enemy.raise_ticks = data.raise_ticks
+	return enemy

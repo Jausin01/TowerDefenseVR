@@ -6,21 +6,21 @@
 
 [sub_resource type="Resource" id="Resource_dwyxt"]
 script = ExtResource("2_6mpq8")
-display_name = "Tanque maior"
+display_name = "UP_BIGGER_TANK"
 cost = 180
 range_add = 0.5
 splash_add = 0.3
 
 [sub_resource type="Resource" id="Resource_qn8te"]
 script = ExtResource("2_6mpq8")
-display_name = "Bico largo"
+display_name = "UP_WIDE_NOZZLE"
 cost = 260
 range_add = 0.5
 splash_add = 0.4
 
 [sub_resource type="Resource" id="Resource_gg6vw"]
 script = ExtResource("2_6mpq8")
-display_name = "Mar de chamas"
+display_name = "UP_SEA_OF_FLAMES"
 cost = 500
 damage_add = 4.0
 range_add = 0.5
@@ -28,19 +28,19 @@ splash_add = 0.6
 
 [sub_resource type="Resource" id="Resource_5cyp4"]
 script = ExtResource("2_6mpq8")
-display_name = "Chama de enxofre"
+display_name = "UP_BRIMSTONE_FLAME"
 cost = 200
 damage_add = 4.0
 
 [sub_resource type="Resource" id="Resource_eyyba"]
 script = ExtResource("2_6mpq8")
-display_name = "Óleo negro"
+display_name = "UP_BLACK_OIL"
 cost = 300
 damage_add = 6.0
 
 [sub_resource type="Resource" id="Resource_s7jv3"]
 script = ExtResource("2_6mpq8")
-display_name = "Fogo do juízo"
+display_name = "UP_JUDGMENT_FIRE"
 cost = 550
 damage_add = 8.0
 cooldown_mult = 0.7
@@ -48,7 +48,7 @@ cooldown_mult = 0.7
 [resource]
 script = ExtResource("1_2pi3t")
 id = &"pyro"
-display_name = "Incendiária"
+display_name = "UNIT_PYRO"
 cost = 250
 portrait = ExtResource("portrait")
 attack_range = 3.5

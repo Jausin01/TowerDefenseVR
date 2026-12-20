@@ -1,6 +1,10 @@
 extends GutTest
 
 
+func before_each() -> void:
+	TranslationServer.set_locale("pt_BR")
+
+
 func test_upgrade_description_lists_only_changes() -> void:
 	var upgrade := UpgradeDef.new()
 	upgrade.damage_add = 5.0
@@ -47,3 +51,20 @@ func test_wave_tells_how_to_answer_each_enemy() -> void:
 	var wave := WaveDef.new()
 	wave.groups = [{enemy = demon, count = 1}, {enemy = ghost, count = 2}]
 	assert_eq(Texts.describe_wave(wave), "1× Demônio\n   fraco a sagrado, resiste a físico\n2× Aparição\n   assusta heróis")
+
+
+func test_texts_follow_the_language() -> void:
+	var upgrade := UpgradeDef.new()
+	upgrade.damage_type_override = SimTypes.DamageType.FIRE
+	upgrade.range_add = 0.5
+	var demon: EnemyDef = load("res://data/enemies/armored_demon.tres")
+	var expected := {
+		"pt_BR": ["+0,5 alcance, dano de fogo", "fraco a sagrado, resiste a físico e fogo"],
+		"en": ["+0.5 range, fire damage", "weak to holy, resists physical and fire"],
+		"es": ["+0,5 alcance, daño de fuego", "débil ante lo sagrado, resiste lo físico y el fuego"],
+		"fr": ["+0,5 portée, dégâts de feu", "vulnérable au sacré, résiste aux coups et au feu"],
+	}
+	for locale in expected:
+		TranslationServer.set_locale(locale)
+		assert_eq([Texts.describe_upgrade(upgrade), Texts.describe_enemy(demon)], expected[locale])
+	TranslationServer.set_locale("pt_BR")

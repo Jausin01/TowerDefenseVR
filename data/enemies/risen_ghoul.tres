@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_3u253")
 id = &"risen_ghoul"
-display_name = "Carniçal reerguido"
+display_name = "ENEMY_RISEN_GHOUL"
 max_hp = 18.0
 speed = 2.0
 reward = 1

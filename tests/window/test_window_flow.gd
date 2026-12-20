@@ -10,6 +10,7 @@ var sim: Simulation
 
 
 func before_each() -> void:
+	Language.settings_path = "user://test_settings.cfg"
 	main = load("res://app/main.tscn").instantiate()
 	add_child_autofree(main)
 	main.runner.set_process(false) # o teste controla o tempo
@@ -45,7 +46,7 @@ func _place_priest() -> UnitState:
 func test_shop_then_click_places_hero_and_selects_it() -> void:
 	var unit := _place_priest()
 	assert_eq(unit.cell, FREE_CELL)
-	assert_eq(sim.money, 450)
+	assert_eq(sim.money, 500)
 	assert_null(window.placing)
 	assert_eq(window.selected, unit)
 
@@ -55,7 +56,7 @@ func test_refused_place_keeps_placing_and_explains() -> void:
 	_click(_screen(Vector2i(14, 3))) # em cima do caminho
 	assert_eq(sim.units.size(), 0)
 	assert_eq(window.placing, PRIEST)
-	assert_eq(window.hud.message_text(), Texts.REFUSALS[&"outside_area"])
+	assert_eq(window.hud.message_text(), Texts.refusal(&"outside_area"))
 
 
 func test_shop_again_cancels() -> void:
@@ -144,12 +145,30 @@ func test_side_panel_fills_the_right_edge() -> void:
 		assert_almost_eq(rect.end.y, screen.y, 1.0)
 
 
-func test_texts_stay_inside_their_buttons() -> void:
-	_place_priest()
-	await wait_process_frames(2)
+func test_texts_fit_in_every_language() -> void:
+	for def in WindowMode.ROSTER:
+		sim.money = 5000
+		window.hud.shop_pressed.emit(def)
+		_click(_screen(FREE_CELL))
+		for locale in Language.LOCALES:
+			TranslationServer.set_locale(locale)
+			await wait_process_frames(3)
+			assert_almost_eq(window.hud.side_panel_rect().size.x, Hud.SIDE_WIDTH, 1.0, locale)
+			assert_lte(window.hud.side_panel_rect().end.y, window.get_viewport().get_visible_rect().size.y + 1.0, locale)
+			for button in window.hud.find_children("*", "Button", true, false):
+				for label in button.find_children("*", "Label", true, false):
+					assert_true(button.get_global_rect().encloses(label.get_global_rect()), "%s: %s" % [locale, label.text])
+		window.hud.sell_pressed.emit()
+	TranslationServer.set_locale("pt_BR")
+
+
+func test_language_can_be_chosen_in_game() -> void:
+	var before := TranslationServer.get_locale()
 	for button in window.hud.find_children("*", "Button", true, false):
-		for label in button.find_children("*", "Label", true, false):
-			assert_true(button.get_global_rect().encloses(label.get_global_rect()), label.text)
+		if button.text == "Français":
+			button.pressed.emit()
+	assert_eq(TranslationServer.get_locale(), "fr")
+	Language.choose(before)
 
 
 func test_whole_village_is_visible_beside_the_panel() -> void:

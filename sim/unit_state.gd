@@ -10,6 +10,8 @@ var panic_ticks := 0
 var cooldown_ticks := 0
 ## Total pago, incluindo upgrades. Base do valor de venda.
 var spent: int
+## Colocado agora, entre duas ondas: vender devolve tudo, para errar o lugar não custar ouro.
+var can_undo := false
 ## Nível comprado em cada caminho.
 var upgrades := PackedInt32Array()
 
@@ -21,6 +23,22 @@ func _init(p_id: int, p_def: UnitClassDef, p_cell: Vector2i) -> void:
 	spent = p_def.cost
 	courage = p_def.max_courage
 	upgrades.resize(def.upgrade_paths.size())
+
+
+func to_dict() -> Dictionary:
+	return {id = id, def = def.resource_path, cell = cell, courage = courage, panic_ticks = panic_ticks,
+		cooldown_ticks = cooldown_ticks, spent = spent, can_undo = can_undo, upgrades = upgrades}
+
+
+static func from_dict(data: Dictionary) -> UnitState:
+	var unit := UnitState.new(data.id, load(data.def), data.cell)
+	unit.courage = data.courage
+	unit.panic_ticks = data.panic_ticks
+	unit.cooldown_ticks = data.cooldown_ticks
+	unit.spent = data.spent
+	unit.can_undo = data.can_undo
+	unit.upgrades = data.upgrades.duplicate()
+	return unit
 
 
 func rect() -> Rect2i:
@@ -36,6 +54,8 @@ func is_panicking() -> bool:
 
 
 func sell_value() -> int:
+	if can_undo:
+		return spent
 	# A folga evita que 202.99999 vire 202.
 	return floori(spent * def.sell_ratio + 0.0001)
 

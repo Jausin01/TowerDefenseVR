@@ -15,6 +15,7 @@ func test_sell_panicking_unit() -> void:
 	sim.spawn_enemy(_terror(), 1.0)
 	sim.step()
 	assert_true(unit.is_panicking())
+	unit.can_undo = false
 	sim.money = 0
 	assert_true(sim.apply(Commands.SellUnit.new(unit.id)).ok)
 	assert_eq(sim.money, 70)

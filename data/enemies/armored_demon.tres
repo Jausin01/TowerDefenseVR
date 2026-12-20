@@ -5,13 +5,13 @@
 [resource]
 script = ExtResource("1_2ouws")
 id = &"armored_demon"
-display_name = "Demônio encouraçado"
-max_hp = 260.0
+display_name = "ENEMY_ARMORED_DEMON"
+max_hp = 240.0
 speed = 0.8
-leak_damage = 5
+leak_damage = 2
 reward = 25
 resistances = Dictionary[int, float]({
-0: 0.25,
+0: 0.15,
 1: 2.0,
 2: 0.5
 })

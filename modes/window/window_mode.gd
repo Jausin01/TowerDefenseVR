@@ -155,19 +155,13 @@ func _footprint_cell(pos: Vector2) -> Vector2i:
 	var point := screen_to_ground(camera, pos)
 	if not point.is_finite():
 		return NO_CELL
-	return Vector2i((point - Vector2(placing.footprint) / 2.0).round())
-
-
-func _refusal_at(cell: Vector2i) -> StringName:
-	if _sim.money < placing.cost:
-		return &"no_money"
-	return _sim.grid.can_place(cell, placing.footprint, _sim.units)
+	return Placement.cell_at(point, placing)
 
 
 func _update_ghost(pos: Vector2) -> void:
 	if placing != null:
 		var cell := _footprint_cell(pos)
-		_ghost.show_placement(placing, cell, _refusal_at(cell) == &"")
+		_ghost.show_placement(placing, cell, Placement.refusal(_sim, placing, cell) == &"")
 
 
 func _place_at(pos: Vector2) -> void:
@@ -177,11 +171,7 @@ func _place_at(pos: Vector2) -> void:
 
 
 func _select_at(pos: Vector2) -> void:
-	selected = null
-	var cell := screen_to_cell(camera, pos, _sim.map.grid_size)
-	for unit in _sim.units:
-		if unit.rect().has_point(cell):
-			selected = unit
+	selected = Placement.unit_at(_sim, screen_to_cell(camera, pos, _sim.map.grid_size))
 
 
 func _buy_upgrade(path: int) -> void:
@@ -197,7 +187,7 @@ func _sell_selected() -> void:
 func _apply(command: Commands.Command) -> bool:
 	var result := _sim.apply(command)
 	if not result.ok:
-		hud.show_message(Texts.REFUSALS.get(result.reason, ""))
+		hud.show_message(Texts.refusal(result.reason))
 	return result.ok
 
 

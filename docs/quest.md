@@ -25,3 +25,27 @@ No Windows o OpenXR fica desligado (`openxr/enabled.windows=false`), para o F5 a
 - Depois do rebalanceamento: 72 fps com 72 inimigos na tela (onda 9). A onda 10 nova só foi medida no PC.
 
 A comparação Mobile x Compatibility não foi feita; com 72 fps estáveis no Mobile, não é urgente.
+
+## Modo mesa
+
+Na janela, "Jogar na mesa" guarda a partida em `user://match.save`, reabre o app em VR e a retoma em pausa.
+"Voltar à janela" faz o caminho inverso. No PC, `godot --path . -- --table` abre a mesa sem óculos, só para olhar.
+
+Medições no Quest 3 (2026-12-19, óculos fora da cabeça, sala real ao fundo):
+
+- Troca da janela para a mesa no meio da onda 1: mesma onda, ouro, herói e instante. Cerca de 2,5 s.
+- Onda 10 com 84 inimigos e 9 heróis, partida em pausa: 72 fps.
+- Antes de o óculos saber onde está, a Godot informa a cabeça em (0, 1,5, 0) já como rastreada.
+  Por isso `TableMode.is_head_tracked()` ignora esse valor.
+
+Ainda não testado em mão e controle de verdade: pegar, colocar, mover a cidade, tocar botões e voltar à janela.
+
+### Primeiro teste do dono do projeto no modo mesa (2026-12-19)
+
+- Funcionou com a mão; "Voltar à janela" devolveu a partida no mesmo instante; 72 fps; tudo legível.
+- Com a cidade grande, o tremor da mão atrapalhava colocar peças. Resposta: `PlacementAim` (mira firme, ímã de
+  2,2 casas, vale a casa de 0,11 s antes de soltar) e raio para alcançar o fundo com a peça na mão.
+- Difícil demais: perdeu 5 vidas para um demônio na onda 3. Resposta: demônio e necromante tiram 2 vidas, ondas 4 e
+  8 a 10 menores, 700 de ouro inicial e venda com devolução total antes de a onda começar.
+  Jogador aprendiz simulado: de 2 vitórias em 12 para 12 em 12.
+- Pedido para depois: melhorar o visual da interface.
