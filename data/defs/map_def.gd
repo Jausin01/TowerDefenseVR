@@ -14,5 +14,8 @@ extends Resource
 ## Casas livres obrigatórias entre unidades.
 @export var min_spacing := 1
 
+## Outra semente, outra disposição das casas em volta.
+@export var scenery_seed := 11
+
 @export_group("Ondas")
 @export var waves: Array[WaveDef] = []

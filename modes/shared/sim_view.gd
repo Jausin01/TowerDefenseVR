@@ -38,6 +38,7 @@ func refresh(camera_basis: Basis) -> void:
 
 func _refresh_units(camera_basis: Basis) -> void:
 	var alive := {}
+	var time_scale := 0.0 if _runner.paused else float(_runner.speed)
 	for unit in _sim.units:
 		alive[unit.id] = true
 		if not _units.has(unit.id):
@@ -45,7 +46,7 @@ func _refresh_units(camera_basis: Basis) -> void:
 			add_child(view)
 			view.setup(unit)
 			_units[unit.id] = view
-		_units[unit.id].update(unit, camera_basis)
+		_units[unit.id].update(unit, camera_basis, time_scale)
 	for id in _units.keys():
 		if not alive.has(id):
 			_units[id].queue_free()
@@ -71,8 +72,8 @@ func _refresh_enemies(camera_basis: Basis) -> void:
 		_append(bodies, id, Transform3D(basis, _ground(pos, bob)))
 		if enemy.def.terror_radius > 0.0:
 			_append(rings, enemy.def.terror_radius, Transform3D(Basis.IDENTITY, _ground(pos, 0.12)))
-		if enemy.hp < enemy.def.max_hp:
-			var ratio := clampf(enemy.hp / enemy.def.max_hp, 0.0, 1.0)
+		if enemy.hp < enemy.max_hp:
+			var ratio := clampf(enemy.hp / enemy.max_hp, 0.0, 1.0)
 			var at := _ground(pos, _height(id) + 0.5)
 			backs.append(Transform3D(camera_basis.scaled_local(Vector3(1.3, 0.24, 1)), at))
 			var offset := camera_basis * Vector3(-0.6 * (1.0 - ratio), 0, 0.05)
@@ -107,9 +108,11 @@ func _show_attack(event: Dictionary) -> void:
 	var unit := _sim.find_unit(event.unit_id)
 	if unit == null:
 		return
+	var height := 1.1
 	if _units.has(unit.id):
-		_units[unit.id].face(event.target_pos)
-	var from := _ground(unit.center(), 1.1)
+		_units[unit.id].attack(event.target_pos)
+		height = _units[unit.id].throw_height()
+	var from := _ground(unit.center(), height)
 	var to := _ground(event.target_pos, 0.6)
 	if unit.stat_damage_type() == SimTypes.DamageType.FIRE:
 		_effects.flame(from, to, unit.stat_splash())

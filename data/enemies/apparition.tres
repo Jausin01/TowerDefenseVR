@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="EnemyDef" format=3]
+[gd_resource type="Resource" script_class="EnemyDef" format=3 uid="uid://cftyby7664cqf"]
 
-[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="1_0r0pr"]
+[ext_resource type="Script" uid="uid://i84xwyhfa68p" path="res://data/defs/enemy_def.gd" id="1_0r0pr"]
 
 [resource]
 script = ExtResource("1_0r0pr")

@@ -47,11 +47,13 @@ func test_every_text_exists_in_every_language_with_the_same_placeholders() -> vo
 
 
 func test_every_name_in_the_data_is_a_known_key() -> void:
-	var map: MapDef = load("res://data/maps/city01.tres")
-	var names := [map.display_name]
-	for wave in map.waves:
-		for group in wave.groups:
-			names.append(group.enemy.display_name)
+	var names := []
+	for mission in Campaign.MISSIONS:
+		names.append_array([mission.title, mission.story])
+		if mission.map != null:
+			names.append(mission.map.display_name)
+		for enemy in mission.enemies():
+			names.append(enemy.display_name)
 	for def in WindowMode.ROSTER:
 		names.append(def.display_name)
 		for path in def.upgrade_paths:

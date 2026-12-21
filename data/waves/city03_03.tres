@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="script"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="ghoul"]
+[ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="armored_demon"]
+
+[resource]
+script = ExtResource("script")
+groups = Array[Dictionary]([{
+&"count": 12,
+&"delay": 0.0,
+&"enemy": ExtResource("ghoul"),
+&"interval": 1.00
+}, {
+&"count": 2,
+&"delay": 2.0,
+&"enemy": ExtResource("armored_demon"),
+&"interval": 6.00
+}])
+bonus = 90

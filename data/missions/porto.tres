@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/mission_def.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/city_porto.png" id="art"]
+[ext_resource type="Resource" path="res://data/maps/city02.tres" id="map"]
+
+[resource]
+script = ExtResource("script")
+id = &"porto"
+title = "CITY_PORTO"
+story = "STORY_PORTO"
+art = ExtResource("art")
+spot = Vector2(560, 690)
+map = ExtResource("map")

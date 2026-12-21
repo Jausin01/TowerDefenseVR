@@ -12,6 +12,8 @@ const PITCH := deg_to_rad(58.0)
 const CAMERA_DISTANCE := 60.0
 ## Casas livres em volta da grade, para caber o portão e a catedral.
 const MAP_MARGIN := 5.5
+## Em cima e embaixo só há casas, que podem chegar mais perto da borda.
+const MAP_MARGIN_Y := 3.0
 const MIN_ZOOM := 0.35
 const ZOOM_STEP := 0.8
 ## Pixels até um clique virar arrasto. Folgado, porque o ponteiro do Quest treme.
@@ -25,6 +27,7 @@ var _sim: Simulation
 var _runner: SimRunner
 var _zoom := 1.0
 var _focus: Vector2
+var _paused_before_options := false
 var _pressed := false
 var _dragging := false
 var _press_pos: Vector2
@@ -45,6 +48,7 @@ func _ready() -> void:
 	hud.zoom_pressed.connect(func(closer: bool) -> void: zoom_by(ZOOM_STEP if closer else 1.0 / ZOOM_STEP))
 	hud.upgrade_pressed.connect(_buy_upgrade)
 	hud.sell_pressed.connect(_sell_selected)
+	hud.options_toggled.connect(_on_options_toggled)
 
 
 ## Começa a mostrar uma partida. Pode ser chamado de novo para reiniciar.
@@ -56,6 +60,9 @@ func setup(sim: Simulation, runner: SimRunner) -> void:
 	_runner = runner
 	placing = null
 	selected = null
+	hud.show_options(false)
+	hud.show_place("%s, %s" % [Texts.t(sim.map.display_name), Texts.t(Difficulty.NAMES[sim.difficulty])])
+	hud.show_rewards("", false)
 	_zoom = 1.0
 	_focus = Vector2(sim.map.grid_size) / 2.0
 	_map_view = MapView.new()
@@ -191,13 +198,21 @@ func _apply(command: Commands.Command) -> bool:
 	return result.ok
 
 
-## Enquadra o mapa na parte da tela que o painel lateral e a barra de cima deixam livre.
+## A engrenagem para o jogo; fechar devolve o ritmo que havia antes.
+func _on_options_toggled(opened: bool) -> void:
+	if opened:
+		_paused_before_options = _runner.paused
+		_runner.paused = true
+	else:
+		_runner.paused = _paused_before_options
+
+
+## Enquadra o mapa na parte da tela acima da barra.
 func _place_camera() -> void:
 	var screen := get_viewport().get_visible_rect().size
-	var free := Vector2(screen.x - Hud.SIDE_WIDTH, screen.y - Hud.TOP_HEIGHT)
 	var grid := Vector2(_sim.map.grid_size)
-	var fit_width := (grid.x + MAP_MARGIN * 2.0) * screen.y / free.x
-	var fit_height := (grid.y * sin(PITCH) + MAP_MARGIN * 2.0) * screen.y / free.y
+	var fit_width := (grid.x + MAP_MARGIN * 2.0) * screen.y / screen.x
+	var fit_height := (grid.y * sin(PITCH) + MAP_MARGIN_Y * 2.0) * screen.y / (screen.y - Hud.BAR_HEIGHT)
 	camera.size = maxf(fit_width, fit_height) * _zoom
 	# Com zoom total o mapa fica centrado; perto, dá para andar até as bordas.
 	var reach := grid / 2.0 * (1.0 - _zoom) / (1.0 - MIN_ZOOM)
@@ -206,5 +221,4 @@ func _place_camera() -> void:
 	camera.basis = Basis(Vector3.RIGHT, -PITCH)
 	camera.position = (Vector3(_focus.x, 0, _focus.y)
 		+ camera.basis.z * CAMERA_DISTANCE
-		+ camera.basis.x * Hud.SIDE_WIDTH / 2.0 * cells_per_pixel
-		+ camera.basis.y * Hud.TOP_HEIGHT / 2.0 * cells_per_pixel)
+		- camera.basis.y * Hud.BAR_HEIGHT / 2.0 * cells_per_pixel)

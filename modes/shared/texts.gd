@@ -81,6 +81,11 @@ static func describe_unit(unit: UnitState) -> String:
 		number(unit.stat_damage()), t(DAMAGE[unit.stat_damage_type()]), number(unit.stat_range())]
 
 
+## Como describe_unit(), para um herói que ainda não foi colocado.
+static func describe_class(def: UnitClassDef) -> String:
+	return describe_unit(UnitState.new(0, def, Vector2i.ZERO))
+
+
 static func describe_courage(unit: UnitState) -> String:
 	if unit.is_panicking():
 		return t("UI_PANIC")
@@ -88,16 +93,23 @@ static func describe_courage(unit: UnitState) -> String:
 
 
 static func describe_wave(wave: WaveDef) -> String:
+	var lines := PackedStringArray()
+	for entry in wave_entries(wave):
+		lines.append(entry[0])
+		if entry[1] != "":
+			lines.append("   " + entry[1])
+	return "\n".join(lines)
+
+
+## Cada tipo de inimigo da onda: [quantidade e nome, dica].
+static func wave_entries(wave: WaveDef) -> Array[PackedStringArray]:
 	var counts: Dictionary[EnemyDef, int] = {}
 	for group in wave.groups:
 		counts[group.enemy] = counts.get(group.enemy, 0) + group.count
-	var lines := PackedStringArray()
+	var result: Array[PackedStringArray] = []
 	for enemy in counts:
-		lines.append("%d× %s" % [counts[enemy], t(enemy.display_name)])
-		var hint := describe_enemy(enemy)
-		if hint != "":
-			lines.append("   " + hint)
-	return "\n".join(lines)
+		result.append(PackedStringArray(["%d× %s" % [counts[enemy], t(enemy.display_name)], describe_enemy(enemy)]))
+	return result
 
 
 ## O que o jogador precisa saber para responder a esse inimigo.

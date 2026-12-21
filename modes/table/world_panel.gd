@@ -25,6 +25,8 @@ func _init(pixels: Vector2i, width_m: float) -> void:
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	add_child(_viewport)
 	root.theme = Ui.theme()
+	# Reto até a borda: a irregular deixaria cantos transparentes, caros em VR.
+	root.add_theme_stylebox_override("panel", Ui.box(Color("100d0f"), Color("6d5c4b"), 18))
 	_viewport.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var quad := QuadMesh.new()

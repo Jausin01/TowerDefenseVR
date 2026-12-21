@@ -36,7 +36,7 @@ func _init(roster: Array[UnitClassDef]) -> void:
 static func create_piece(def: UnitClassDef) -> Node3D:
 	var piece := Node3D.new()
 	piece.scale = Vector3.ONE * PIECE_SCALE
-	UnitView.build_body(piece, def.id)
+	UnitView.build_body(piece, def)
 	return piece
 
 
@@ -65,5 +65,5 @@ func refresh(money: int, hovered: Array[int]) -> void:
 		_labels[i].text = "%s\n%d" % [Texts.t(_roster[i].display_name), _roster[i].cost]
 		_labels[i].modulate = Look.BONE if affordable else Look.DIM
 		_pieces[i].scale = Vector3.ONE * PIECE_SCALE * (1.15 if i in hovered and affordable else 1.0)
-		for mesh: GeometryInstance3D in _pieces[i].get_children():
+		for mesh: GeometryInstance3D in _pieces[i].find_children("*", "GeometryInstance3D", true, false):
 			mesh.material_overlay = null if affordable else _shade

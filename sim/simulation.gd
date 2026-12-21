@@ -6,9 +6,10 @@ const CORPSE_LIFETIME_S := 8.0
 ## Raio mínimo em que um ataque afeta corpos, mesmo sem splash.
 const MIN_IMPACT_RADIUS := 0.5
 ## Aumente ao mudar o que to_dict() guarda. Partidas de outra versão são descartadas.
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 
 var map: MapDef
+var difficulty: int
 var path: SimPath
 var rng := RandomNumberGenerator.new()
 var state := SimTypes.GameState.BUILDING
@@ -30,12 +31,13 @@ var _next_id := 1
 var _wave: WaveRunner
 
 
-func _init(p_map: MapDef, rng_seed: int) -> void:
+func _init(p_map: MapDef, rng_seed: int, p_difficulty := Difficulty.Level.PENANCE) -> void:
 	map = p_map
+	difficulty = p_difficulty
 	path = SimPath.new(map.path_points)
 	grid = PlacementGrid.new(map)
 	rng.seed = rng_seed
-	lives = map.starting_lives
+	lives = Difficulty.lives(map, difficulty)
 	money = map.starting_money
 
 
@@ -88,6 +90,7 @@ func to_dict() -> Dictionary:
 	return {
 		version = SAVE_VERSION,
 		map = map.resource_path,
+		difficulty = difficulty,
 		rng_seed = rng.seed,
 		rng_state = rng.state,
 		state = state,
@@ -107,7 +110,7 @@ func to_dict() -> Dictionary:
 static func from_dict(data: Dictionary) -> Simulation:
 	if not _can_restore(data):
 		return null
-	var sim := Simulation.new(load(data.map), data.rng_seed)
+	var sim := Simulation.new(load(data.map), data.rng_seed, data.difficulty)
 	sim.rng.state = data.rng_state
 	sim.state = data.state
 	sim.tick = data.tick
@@ -129,8 +132,10 @@ static func from_dict(data: Dictionary) -> Simulation:
 static func _can_restore(data: Dictionary) -> bool:
 	if data.get("version") != SAVE_VERSION:
 		return false
-	if not data.has_all(["map", "rng_seed", "rng_state", "state", "tick", "lives", "money", "wave_index",
+	if not data.has_all(["map", "difficulty", "rng_seed", "rng_state", "state", "tick", "lives", "money", "wave_index",
 			"next_id", "wave", "enemies", "units", "corpses"]):
+		return false
+	if not Difficulty.NAMES.has(data.difficulty):
 		return false
 	var paths: Array = [data.map]
 	for item in data.enemies + data.units:
@@ -142,7 +147,7 @@ static func _can_restore(data: Dictionary) -> bool:
 
 
 func spawn_enemy(def: EnemyDef, distance := 0.0) -> EnemyState:
-	var enemy := EnemyState.new(_take_id(), def, distance)
+	var enemy := EnemyState.new(_take_id(), def, distance, Difficulty.HEALTH[difficulty])
 	enemies.append(enemy)
 	return enemy
 

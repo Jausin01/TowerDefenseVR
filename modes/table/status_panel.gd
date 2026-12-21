@@ -19,19 +19,20 @@ var _info: Label
 func _init() -> void:
 	super(Vector2i(920, 660), 0.78)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12)
+	column.add_theme_constant_override("separation", 6)
 	root.add_child(column)
 	var stats := _row(column)
 	_money = _stat(stats, "UI_GOLD", Look.BRASS)
 	_lives = _stat(stats, "UI_LIVES", Look.BLOOD)
 	_wave = _stat(stats, "UI_WAVE", Look.BONE)
-	_title = Ui.label(column, "", 32, Look.BRASS)
-	_info = Ui.label(column, "", 25)
-	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title = Ui.title(column, "", 40, Look.BRASS)
+	_info = Ui.paragraph(column, "", 27)
 	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var play := _row(column)
 	_add(play, "start", "", start_pressed.emit, 2.4)
-	_add(play, "restart", "UI_RESTART", restart_pressed.emit, 2.4)
+	buttons["start"].theme_type_variation = &"PrimaryButton"
+	buttons["start"].add_theme_font_size_override("font_size", 36)
+	_add(play, "restart", "UI_PLAY_AGAIN", restart_pressed.emit, 2.4)
 	_add(play, "pause", "", pause_pressed.emit, 1.4)
 	_add(play, "speed", "", speed_pressed.emit, 0.7)
 	var extra := _row(column)
@@ -55,6 +56,7 @@ func refresh(sim: Simulation, runner: SimRunner) -> void:
 	buttons["pause"].text = Texts.t("UI_RESUME") if runner.paused else Texts.t("UI_PAUSE")
 	buttons["speed"].text = "%dx" % runner.speed
 	buttons["language"].text = Language.current_name()
+	buttons["window"].text = Texts.t("UI_MISSIONS") if over else Texts.t("UI_BACK_WINDOW")
 
 
 func _next_language() -> void:

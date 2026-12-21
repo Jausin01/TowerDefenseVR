@@ -28,7 +28,6 @@ ENEMY_RISEN_GHOUL,Risen Ghoul,Carniçal reerguido,Necrófago alzado,Goule relev�
 ENEMY_ARMORED_DEMON,Armored Demon,Demônio encouraçado,Demonio acorazado,Démon cuirassé
 ENEMY_NECROMANCER,Necromancer,Necromante,Nigromante,Nécromancien
 ENEMY_APPARITION,Apparition,Aparição,Aparición,Apparition
-MAP_CITY01,Walled Town,Vila murada,Villa amurallada,Bourg fortifié
 DAMAGE_PHYSICAL,physical damage,dano físico,daño físico,dégâts physiques
 DAMAGE_HOLY,holy damage,dano sagrado,daño sagrado,dégâts sacrés
 DAMAGE_FIRE,fire damage,dano de fogo,daño de fuego,dégâts de feu
@@ -81,3 +80,44 @@ END_VICTORY,The city held,A cidade resistiu,La ciudad resistió,La ville a tenu
 END_DEFEAT,The city has fallen,A cidade caiu,La ciudad cayó,La ville est tombée
 END_VICTORY_TEXT,All %d waves beaten. Lives left: %d.,As %d ondas foram vencidas. Vidas restantes: %d.,Las %d oleadas fueron vencidas. Vidas restantes: %d.,Les %d vagues ont été vaincues. Vies restantes : %d.
 END_DEFEAT_TEXT,The monsters reached the cathedral in wave %d.,Os monstros chegaram à catedral na onda %d.,Los monstruos llegaron a la catedral en la oleada %d.,Les monstres ont atteint la cathédrale à la vague %d.
+DIFFICULTY_PENANCE,Penance,Penitência,Penitencia,Pénitence
+DIFFICULTY_TRIAL,Trial,Provação,Prueba,Épreuve
+DIFFICULTY_MARTYRDOM,Martyrdom,Martírio,Martirio,Martyre
+DIFFICULTY_HINT,"City lives: %d. Enemy health: +%d%%.","Vidas da cidade: %d. Vida dos inimigos: +%d%%.","Vidas de la ciudad: %d. Vida de los enemigos: +%d%%.","Vies de la ville : %d. Vie des ennemis : +%d%%."
+CITY_VILA,Walled Town,Vila murada,Villa amurallada,Bourg fortifié
+CITY_PORTO,Port of the Drowned,Porto dos Afogados,Puerto de los Ahogados,Port des Noyés
+CITY_PONTE,Bridge of Crows,Ponte dos Corvos,Puente de los Cuervos,Pont des Corbeaux
+CITY_MOSTEIRO,Monastery of Ash,Mosteiro da Cinza,Monasterio de la Ceniza,Monastère de la Cendre
+CITY_MINAS,Silver Mines,Minas de Prata,Minas de Plata,Mines d'Argent
+CITY_CATEDRAL,Black Cathedral,Catedral Negra,Catedral Negra,Cathédrale Noire
+STORY_VILA,"The first to light its torches. The walls are holding, for now.","A primeira a acender as tochas. Os muros seguram, por enquanto.","La primera en encender las antorchas. Los muros resisten, por ahora.","La première à allumer ses torches. Les murs tiennent, pour l'instant."
+STORY_PORTO,The ships came back without a crew. What climbed down from them does not breathe.,Os navios voltaram sem tripulação. O que desceu deles não respira.,Los barcos volvieron sin tripulación. Lo que bajó de ellos no respira.,Les navires sont revenus sans équipage. Ce qui en est descendu ne respire pas.
+STORY_PONTE,"There is only one way across, and something heavy is walking on it.","Só há uma passagem, e algo pesado caminha sobre ela.","Solo hay un paso, y algo pesado camina sobre él.","Il n'y a qu'un passage, et quelque chose de lourd y marche."
+STORY_MOSTEIRO,The monks stopped writing. The smoke did not stop.,Os monges pararam de escrever. A fumaça não parou.,Los monjes dejaron de escribir. El humo no cesó.,Les moines ont cessé d'écrire. La fumée n'a pas cessé.
+STORY_MINAS,They dug for silver and found a door.,Cavaram atrás de prata e encontraram uma porta.,Cavaron en busca de plata y encontraron una puerta.,Ils creusaient pour l'argent et ont trouvé une porte.
+STORY_CATEDRAL,"The bell still rings at midnight, though nobody is left to ring it.","O sino ainda toca à meia-noite, mas não sobrou ninguém para tocá-lo.","La campana aún suena a medianoche, aunque no queda nadie para tocarla.","La cloche sonne encore à minuit, mais il ne reste personne pour la sonner."
+MENU_TITLE,Vigil,Vigília,Vigilia,Vigile
+MENU_MOTTO,"When the bell falls silent, count the living.","Quando o sino calar, conte os vivos.","Cuando calle la campana, cuenta a los vivos.","Quand la cloche se taira, comptez les vivants."
+MENU_CONTINUE,Continue campaign,Continuar a campanha,Continuar la campaña,Continuer la campagne
+MENU_CHOOSE,Choose mission,Escolher missão,Elegir misión,Choisir une mission
+MENU_OPTIONS,Options,Opções,Opciones,Options
+MENU_QUIT,Quit,Sair,Salir,Quitter
+MENU_BACK,Back,Voltar,Volver,Retour
+MENU_ERASE,Erase progress,Apagar progresso,Borrar el progreso,Effacer la progression
+MENU_ERASE_TEXT,This erases every medal and the saved match. It cannot be undone.,Isto apaga todas as medalhas e a partida guardada. Não dá para desfazer.,Esto borra todas las medallas y la partida guardada. No se puede deshacer.,Cela efface toutes les médailles et la partie sauvegardée. C'est irréversible.
+MENU_REPLACE,Start a new match?,Começar outra partida?,¿Empezar otra partida?,Commencer une autre partie ?
+MENU_REPLACE_TEXT,"The saved match in %s, wave %d, will be lost.","A partida guardada em %s, onda %d, será perdida.","La partida guardada en %s, oleada %d, se perderá.","La partie sauvegardée à %s, vague %d, sera perdue."
+MENU_START_ANYWAY,Start,Começar,Empezar,Commencer
+MENU_CANCEL,Cancel,Cancelar,Cancelar,Annuler
+MISSION_ENEMIES,What comes in the night,O que vem na noite,Lo que viene en la noche,Ce qui vient la nuit
+MISSION_WINDOW,Defend in the window,Defender na janela,Defender en la ventana,Défendre en fenêtre
+MISSION_TABLE,Defend on the table,Defender na mesa,Defender en la mesa,Défendre sur la table
+MISSION_SOON,Coming soon,Em breve,Próximamente,Bientôt
+MISSION_LOCKED,Win in %s to open this city.,Vença em %s para abrir esta cidade.,Vence en %s para abrir esta ciudad.,Gagnez à %s pour ouvrir cette ville.
+MISSION_MEDAL,Medal earned: %s,Medalha ganha: %s,Medalla ganada: %s,Médaille gagnée : %s
+UI_WAVE_OF,Wave %d of %d,Onda %d de %d,Oleada %d de %d,Vague %d sur %d
+UI_SAVE_AND_LEAVE,Save and leave,Guardar e sair,Guardar y salir,Sauvegarder et quitter
+UI_NEXT_CITY,Next city,Próxima cidade,Próxima ciudad,Ville suivante
+UI_PLAY_AGAIN,Play again,Jogar de novo,Jugar de nuevo,Rejouer
+UI_MISSIONS,Missions,Missões,Misiones,Missions
+UI_PLACE_HINT,Choose a place on the marked areas.,Escolha um lugar nas áreas marcadas.,Elige un lugar en las zonas marcadas.,Choisissez une place dans les zones marquées.

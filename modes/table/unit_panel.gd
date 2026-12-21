@@ -16,12 +16,13 @@ func _init() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 10)
 	root.add_child(column)
-	_name = Ui.label(column, "", 34, Look.BRASS)
-	_stats = Ui.label(column, "", 25)
-	_courage = Ui.label(column, "", 25)
+	_name = Ui.title(column, "", 38, Look.BRASS)
+	_stats = Ui.label(column, "", 27)
+	_courage = Ui.label(column, "", 27)
 	for path in 2:
 		var button := Ui.button(column, "", Vector2(0, 108), upgrade_pressed.emit.bind(path))
-		button.add_theme_font_size_override("font_size", 25)
+		button.add_theme_font_override("font", Ui.weight(Ui.TEXT_FONT, 600))
+		button.add_theme_font_size_override("font_size", 27)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		buttons["upgrade%d" % path] = button
@@ -38,7 +39,7 @@ func refresh(sim: Simulation, unit: UnitState) -> void:
 	_name.text = Texts.t(unit.def.display_name)
 	_stats.text = Texts.describe_unit(unit)
 	_courage.text = Texts.describe_courage(unit)
-	_courage.modulate = Look.BLOOD if unit.is_panicking() else Color("8cc8ee")
+	_courage.modulate = Look.BLOOD if unit.is_panicking() else Look.COURAGE
 	for path in 2:
 		var button := buttons["upgrade%d" % path]
 		var upgrade := unit.next_upgrade(path)

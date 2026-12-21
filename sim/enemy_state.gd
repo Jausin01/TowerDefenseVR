@@ -4,6 +4,8 @@ extends RefCounted
 var id: int
 var def: EnemyDef
 var hp: float
+## Já com o multiplicador da dificuldade.
+var max_hp: float
 ## Distância percorrida no caminho, em casas.
 var distance: float
 var alive := true
@@ -13,10 +15,11 @@ var is_raised := false
 var raise_ticks := 0
 
 
-func _init(p_id: int, p_def: EnemyDef, p_distance: float) -> void:
+func _init(p_id: int, p_def: EnemyDef, p_distance: float, health := 1.0) -> void:
 	id = p_id
 	def = p_def
-	hp = p_def.max_hp
+	max_hp = p_def.max_hp * health
+	hp = max_hp
 	distance = p_distance
 	reset_raise_timer()
 
@@ -30,12 +33,13 @@ func reset_raise_timer() -> void:
 
 
 func to_dict() -> Dictionary:
-	return {id = id, def = def.resource_path, hp = hp, distance = distance, is_raised = is_raised, raise_ticks = raise_ticks}
+	return {id = id, def = def.resource_path, hp = hp, max_hp = max_hp, distance = distance, is_raised = is_raised, raise_ticks = raise_ticks}
 
 
 static func from_dict(data: Dictionary) -> EnemyState:
 	var enemy := EnemyState.new(data.id, load(data.def), data.distance)
 	enemy.hp = data.hp
+	enemy.max_hp = data.max_hp
 	enemy.is_raised = data.is_raised
 	enemy.raise_ticks = data.raise_ticks
 	return enemy

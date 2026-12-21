@@ -12,7 +12,11 @@ var sim: Simulation
 func before_each() -> void:
 	Language.settings_path = "user://test_settings.cfg"
 	main = load("res://app/main.tscn").instantiate()
+	main.forced_mode = Main.Mode.WINDOW
+	main.save_path = "user://test_match.save"
+	main.progress_path = "user://test_progress.cfg"
 	add_child_autofree(main)
+	TranslationServer.set_locale("pt_BR")
 	main.runner.set_process(false) # o teste controla o tempo
 	window = main.window_mode
 	sim = main.sim
@@ -128,51 +132,80 @@ func test_wave_is_drawn_and_defeat_can_restart() -> void:
 	assert_null(window.selected)
 
 
-func test_buttons_are_big_enough() -> void:
-	for button in window.hud.find_children("*", "Button", true, false):
-		assert_gte(button.custom_minimum_size.y, 64.0, button.name)
-
-
-func test_side_panel_fills_the_right_edge() -> void:
-	var screen := window.get_viewport().get_visible_rect().size
-	for selected in [false, true]:
-		if selected:
-			_place_priest()
-			await wait_process_frames(2)
-		var rect := window.hud.side_panel_rect()
-		assert_almost_eq(rect.size.x, Hud.SIDE_WIDTH, 1.0)
-		assert_almost_eq(rect.end.x, screen.x, 1.0)
-		assert_almost_eq(rect.end.y, screen.y, 1.0)
-
-
-func test_texts_fit_in_every_language() -> void:
-	for def in WindowMode.ROSTER:
-		sim.money = 5000
-		window.hud.shop_pressed.emit(def)
-		_click(_screen(FREE_CELL))
-		for locale in Language.LOCALES:
-			TranslationServer.set_locale(locale)
-			await wait_process_frames(3)
-			assert_almost_eq(window.hud.side_panel_rect().size.x, Hud.SIDE_WIDTH, 1.0, locale)
-			assert_lte(window.hud.side_panel_rect().end.y, window.get_viewport().get_visible_rect().size.y + 1.0, locale)
-			for button in window.hud.find_children("*", "Button", true, false):
-				for label in button.find_children("*", "Label", true, false):
-					assert_true(button.get_global_rect().encloses(label.get_global_rect()), "%s: %s" % [locale, label.text])
-		window.hud.sell_pressed.emit()
+func after_each() -> void:
+	MatchSave.delete("user://test_match.save")
+	MatchSave.delete("user://test_progress.cfg")
 	TranslationServer.set_locale("pt_BR")
 
 
+func test_buttons_are_big_enough() -> void:
+	for button in window.hud.find_children("*", "Button", true, false):
+		assert_gte(button.custom_minimum_size.y, Ui.TOUCH, button.text)
+
+
+## A barra tem altura fixa: se um texto não couber, ela cresce e cobre a cidade.
+func _assert_bar_fits(context: String) -> void:
+	await wait_process_frames(3)
+	var screen := window.get_viewport().get_visible_rect().size
+	var rect := window.hud.bar_rect()
+	assert_almost_eq(rect.position, Vector2(0, screen.y - Hud.BAR_HEIGHT), Vector2.ONE, context)
+	assert_almost_eq(rect.size, Vector2(screen.x, Hud.BAR_HEIGHT), Vector2.ONE, context)
+	for button in window.hud.find_children("*", "Button", true, false):
+		if button.is_visible_in_tree():
+			for label in button.find_children("*", "Label", true, false):
+				assert_true(button.get_global_rect().grow(1).encloses(label.get_global_rect()), "%s: %s" % [context, label.text])
+
+
+func test_bar_keeps_its_size_in_every_language() -> void:
+	for locale in Language.LOCALES:
+		TranslationServer.set_locale(locale)
+		sim.wave_index = 9
+		await _assert_bar_fits(locale + " onda 10")
+		for def in WindowMode.ROSTER:
+			sim.money = 9000
+			window.hud.shop_pressed.emit(def)
+			await _assert_bar_fits("%s colocando %s" % [locale, def.id])
+			_click(_screen(FREE_CELL))
+			for level in 4:
+				await _assert_bar_fits("%s %s nível %d" % [locale, def.id, level])
+				for path in 2:
+					window.hud.upgrade_pressed.emit(path)
+			window.hud.sell_pressed.emit()
+
+
+func test_bar_has_room_for_every_enemy_kind() -> void:
+	for mission in Campaign.MISSIONS:
+		assert_lte(mission.enemies().size(), Hud.MAX_ENEMY_KINDS)
+
+
 func test_language_can_be_chosen_in_game() -> void:
-	var before := TranslationServer.get_locale()
 	for button in window.hud.find_children("*", "Button", true, false):
 		if button.text == "Français":
 			button.pressed.emit()
 	assert_eq(TranslationServer.get_locale(), "fr")
-	Language.choose(before)
 
 
-func test_whole_village_is_visible_beside_the_panel() -> void:
+func test_whole_village_is_visible_above_the_bar() -> void:
 	var screen := window.get_viewport().get_visible_rect().size
-	var free := Rect2(0, Hud.TOP_HEIGHT, screen.x - Hud.SIDE_WIDTH, screen.y - Hud.TOP_HEIGHT)
+	var free := Rect2(0, 0, screen.x, screen.y - Hud.BAR_HEIGHT)
 	for corner in [Vector3(-2, 0, 0), Vector3(45, 0, 20), Vector3(0, 0, 24), Vector3(40, 0, 0)]:
 		assert_true(free.has_point(window.camera.unproject_position(corner)), str(corner))
+
+
+func test_weaknesses_stay_visible_before_the_wave() -> void:
+	sim.wave_index = 2
+	await wait_process_frames(2)
+	var shown := []
+	for label in window.hud.find_children("*", "Label", true, false):
+		if label.is_visible_in_tree():
+			shown.append(label.text)
+	assert_has(shown, Texts.describe_enemy(load("res://data/enemies/armored_demon.tres")))
+
+
+func test_options_pause_and_give_back_the_rhythm() -> void:
+	for paused in [false, true]:
+		main.runner.paused = paused
+		window.hud.show_options(true)
+		assert_true(main.runner.paused)
+		window.hud.show_options(false)
+		assert_eq(main.runner.paused, paused)

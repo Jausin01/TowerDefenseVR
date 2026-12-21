@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="WaveDef" format=3]
+[gd_resource type="Resource" script_class="WaveDef" format=3 uid="uid://bav03i287wgdk"]
 
-[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_lycwa"]
-[ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="2_2juja"]
-[ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="3_3xorn"]
-[ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="4_wwa6o"]
-[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="5_oju3m"]
+[ext_resource type="Resource" uid="uid://cqm8vk8jmmxj" path="res://data/enemies/ghoul.tres" id="1_lycwa"]
+[ext_resource type="Resource" uid="uid://bnm08t7pnm6ch" path="res://data/enemies/armored_demon.tres" id="2_2juja"]
+[ext_resource type="Resource" uid="uid://sr38luesuhfg" path="res://data/enemies/necromancer.tres" id="3_3xorn"]
+[ext_resource type="Resource" uid="uid://cftyby7664cqf" path="res://data/enemies/apparition.tres" id="4_wwa6o"]
+[ext_resource type="Script" uid="uid://d3rekcja31c4a" path="res://data/defs/wave_def.gd" id="5_oju3m"]
 
 [resource]
 script = ExtResource("5_oju3m")

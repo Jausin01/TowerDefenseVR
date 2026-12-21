@@ -1,22 +1,22 @@
-[gd_resource type="Resource" script_class="MapDef" format=3]
+[gd_resource type="Resource" script_class="MapDef" format=3 uid="uid://bdvvg3q5rm1u4"]
 
-[ext_resource type="Script" path="res://data/defs/map_def.gd" id="1_bphrp"]
-[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="2_5whmq"]
-[ext_resource type="Resource" path="res://data/waves/city01_01.tres" id="3_ovtjf"]
-[ext_resource type="Resource" path="res://data/waves/city01_02.tres" id="4_nnrto"]
-[ext_resource type="Resource" path="res://data/waves/city01_03.tres" id="5_rum7e"]
-[ext_resource type="Resource" path="res://data/waves/city01_04.tres" id="6_2kgp5"]
-[ext_resource type="Resource" path="res://data/waves/city01_05.tres" id="7_gkfmg"]
-[ext_resource type="Resource" path="res://data/waves/city01_06.tres" id="8_g1x31"]
-[ext_resource type="Resource" path="res://data/waves/city01_07.tres" id="9_2t5g1"]
-[ext_resource type="Resource" path="res://data/waves/city01_08.tres" id="10_xuc7b"]
-[ext_resource type="Resource" path="res://data/waves/city01_09.tres" id="11_5yhih"]
-[ext_resource type="Resource" path="res://data/waves/city01_10.tres" id="12_4w044"]
+[ext_resource type="Script" uid="uid://2mofpm5v35ip" path="res://data/defs/map_def.gd" id="1_bphrp"]
+[ext_resource type="Script" uid="uid://d3rekcja31c4a" path="res://data/defs/wave_def.gd" id="2_5whmq"]
+[ext_resource type="Resource" uid="uid://ctwdlxla2quiw" path="res://data/waves/city01_01.tres" id="3_ovtjf"]
+[ext_resource type="Resource" uid="uid://brqtd0tbe65lb" path="res://data/waves/city01_02.tres" id="4_nnrto"]
+[ext_resource type="Resource" uid="uid://n1ehe36mv3g5" path="res://data/waves/city01_03.tres" id="5_rum7e"]
+[ext_resource type="Resource" uid="uid://urbvovmedb7e" path="res://data/waves/city01_04.tres" id="6_2kgp5"]
+[ext_resource type="Resource" uid="uid://cruhb5vfi2tnd" path="res://data/waves/city01_05.tres" id="7_gkfmg"]
+[ext_resource type="Resource" uid="uid://bo43jx48dgf7n" path="res://data/waves/city01_06.tres" id="8_g1x31"]
+[ext_resource type="Resource" uid="uid://dek3dgpvd3jti" path="res://data/waves/city01_07.tres" id="9_2t5g1"]
+[ext_resource type="Resource" uid="uid://doiyeyrbwloxl" path="res://data/waves/city01_08.tres" id="10_xuc7b"]
+[ext_resource type="Resource" uid="uid://bav03i287wgdk" path="res://data/waves/city01_09.tres" id="11_5yhih"]
+[ext_resource type="Resource" uid="uid://cx17rxlv85xyo" path="res://data/waves/city01_10.tres" id="12_4w044"]
 
 [resource]
 script = ExtResource("1_bphrp")
 id = &"city01"
-display_name = "MAP_CITY01"
+display_name = "CITY_VILA"
 path_points = PackedVector2Array(0, 4, 32, 4, 32, 12, 8, 12, 8, 20, 40, 20)
 starting_money = 700
 build_areas = Array[Rect2i]([Rect2i(8, 6, 11, 5), Rect2i(20, 6, 11, 5), Rect2i(34, 5, 5, 8), Rect2i(10, 14, 11, 5), Rect2i(24, 14, 11, 5), Rect2i(12, 0, 11, 2)])

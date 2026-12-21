@@ -12,6 +12,8 @@ func before_each() -> void:
 	Language.settings_path = "user://test_settings.cfg"
 	main = load("res://app/main.tscn").instantiate()
 	main.forced_mode = Main.Mode.TABLE
+	main.save_path = "user://test_match.save"
+	main.progress_path = "user://test_progress.cfg"
 	add_child_autofree(main)
 	main.runner.set_process(false)
 	table = main.table_mode
@@ -134,12 +136,13 @@ func test_match_goes_to_the_window_and_back() -> void:
 	for i in 100:
 		main.runner.advance(1.0 / 30.0)
 	var expected := sim.state_hash()
-	assert_true(MatchSave.save(sim, "user://test_match.save"))
-	main.resume_from("user://test_match.save")
+	assert_true(MatchSave.save(sim, main.save_path, MatchSave.TO_MATCH))
+	assert_true(main.continue_match())
 	assert_ne(main.sim, sim)
 	assert_eq(main.sim.state_hash(), expected)
 	assert_true(main.runner.paused, "volta pausada")
-	assert_false(FileAccess.file_exists("user://test_match.save"), "só se retoma uma vez")
+	assert_eq(MatchSave.target(main.save_path), &"", "o próximo começo é no menu")
+	MatchSave.delete(main.save_path)
 	await wait_process_frames(2)
 
 

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="script"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="ghoul"]
+[ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="necromancer"]
+[ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="apparition"]
+
+[resource]
+script = ExtResource("script")
+groups = Array[Dictionary]([{
+&"count": 34,
+&"delay": 0.0,
+&"enemy": ExtResource("ghoul"),
+&"interval": 0.50
+}, {
+&"count": 4,
+&"delay": 3.0,
+&"enemy": ExtResource("necromancer"),
+&"interval": 4.00
+}, {
+&"count": 2,
+&"delay": 5.0,
+&"enemy": ExtResource("apparition"),
+&"interval": 5.00
+}])
+bonus = 120

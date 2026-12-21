@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/map_def.gd" id="script"]
+[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="wave"]
+[ext_resource type="Resource" path="res://data/waves/city02_01.tres" id="w1"]
+[ext_resource type="Resource" path="res://data/waves/city02_02.tres" id="w2"]
+[ext_resource type="Resource" path="res://data/waves/city02_03.tres" id="w3"]
+[ext_resource type="Resource" path="res://data/waves/city02_04.tres" id="w4"]
+[ext_resource type="Resource" path="res://data/waves/city02_05.tres" id="w5"]
+[ext_resource type="Resource" path="res://data/waves/city02_06.tres" id="w6"]
+[ext_resource type="Resource" path="res://data/waves/city02_07.tres" id="w7"]
+[ext_resource type="Resource" path="res://data/waves/city02_08.tres" id="w8"]
+[ext_resource type="Resource" path="res://data/waves/city02_09.tres" id="w9"]
+[ext_resource type="Resource" path="res://data/waves/city02_10.tres" id="w10"]
+
+[resource]
+script = ExtResource("script")
+id = &"city02"
+display_name = "CITY_PORTO"
+path_points = PackedVector2Array(0, 3, 34, 3, 34, 9, 6, 9, 6, 15, 34, 15, 34, 21, 40, 21)
+starting_money = 750
+build_areas = Array[Rect2i]([Rect2i(9, 5, 7, 3), Rect2i(25, 5, 7, 3), Rect2i(16, 11, 10, 3), Rect2i(8, 17, 7, 3), Rect2i(25, 17, 7, 3), Rect2i(36, 9, 3, 6)])
+scenery_seed = 23
+waves = Array[ExtResource("wave")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w7"), ExtResource("w8"), ExtResource("w9"), ExtResource("w10")])

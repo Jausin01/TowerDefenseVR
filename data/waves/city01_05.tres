@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="WaveDef" format=3]
+[gd_resource type="Resource" script_class="WaveDef" format=3 uid="uid://cruhb5vfi2tnd"]
 
-[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_fh8vt"]
-[ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="2_becc5"]
-[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="3_vywae"]
+[ext_resource type="Resource" uid="uid://cqm8vk8jmmxj" path="res://data/enemies/ghoul.tres" id="1_fh8vt"]
+[ext_resource type="Resource" uid="uid://sr38luesuhfg" path="res://data/enemies/necromancer.tres" id="2_becc5"]
+[ext_resource type="Script" uid="uid://d3rekcja31c4a" path="res://data/defs/wave_def.gd" id="3_vywae"]
 
 [resource]
 script = ExtResource("3_vywae")

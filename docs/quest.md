@@ -28,7 +28,7 @@ A comparação Mobile x Compatibility não foi feita; com 72 fps estáveis no Mo
 
 ## Modo mesa
 
-Na janela, "Jogar na mesa" guarda a partida em `user://match.save`, reabre o app em VR e a retoma em pausa.
+Na ficha da missão ("Defender na mesa") ou na engrenagem da partida, o jogo guarda a partida em `user://match.save`, reabre o app em VR e a retoma em pausa.
 "Voltar à janela" faz o caminho inverso. No PC, `godot --path . -- --table` abre a mesa sem óculos, só para olhar.
 
 Medições no Quest 3 (2026-12-19, óculos fora da cabeça, sala real ao fundo):
@@ -49,3 +49,10 @@ Ainda não testado em mão e controle de verdade: pegar, colocar, mover a cidade
   8 a 10 menores, 700 de ouro inicial e venda com devolução total antes de a onda começar.
   Jogador aprendiz simulado: de 2 vitórias em 12 para 12 em 12.
 - Pedido para depois: melhorar o visual da interface.
+
+## Menu, missões e visual Crônica (2026-12-19)
+
+- Toques simulados via adb, óculos fora da cabeça: menu, mapa e partida a 72 fps; missão aberta pelo mapa; ida à
+  mesa no mesmo instante (tick 562); aplicativo encerrado e partida retomada por "Continuar a campanha".
+- O log do build de teste mostra `menu=<tela>` enquanto não há partida.
+- Falta testar com o óculos na cabeça: leitura das letras novas, menu com a mão e as duas cidades novas.

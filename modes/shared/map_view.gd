@@ -68,7 +68,7 @@ func _build_grid_lines(areas: Array[Rect2i]) -> MeshInstance3D:
 func _build_village(map: MapDef) -> void:
 	var path := SimPath.new(map.path_points)
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 11 # só enfeite: sempre a mesma vila
+	rng.seed = map.scenery_seed # só enfeite: cada cidade tem sempre as mesmas casas
 	var free := func(rect: Rect2) -> bool:
 		for area in map.build_areas:
 			if rect.grow(0.4).intersects(Rect2(area)):
@@ -84,7 +84,7 @@ func _build_village(map: MapDef) -> void:
 		var size := Vector2(rng.randf_range(1.8, 3.2), rng.randf_range(1.6, 2.6))
 		var rect := Rect2(Vector2(rng.randf_range(-3, map.grid_size.x + 1), rng.randf_range(-2.5, map.grid_size.y + 1)), size)
 		# A catedral fica no fim do caminho, à direita.
-		if rect.end.x > map.grid_size.x - 1 and rect.end.y > 15:
+		if rect.end.x > map.grid_size.x - 1 and absf(rect.get_center().y - map.path_points[-1].y) < 5.0:
 			continue
 		if free.call(rect) and not houses.any(func(other: Rect2) -> bool: return other.grow(0.5).intersects(rect)):
 			houses.append(rect)

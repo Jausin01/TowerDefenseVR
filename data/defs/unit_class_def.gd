@@ -7,6 +7,8 @@ extends Resource
 ## Tamanho em casas da grade.
 @export var footprint := Vector2i(2, 2)
 @export var portrait: Texture2D
+## Modelo animado (ver HeroModel). Sem ele, o herói é feito de formas simples.
+@export var model: PackedScene
 ## Fração do total gasto devolvida ao vender.
 @export var sell_ratio := 0.7
 

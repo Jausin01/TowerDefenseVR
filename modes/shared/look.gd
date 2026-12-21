@@ -1,13 +1,14 @@
 class_name Look
-## Cores e materiais provisórios. Os modelos finais entram no modo mesa.
+## Cores do jogo e materiais do mapa. As peças 3D ainda são provisórias.
 
-const BONE := Color("e9e4d8")
-const BRASS := Color("c9a24a")
-const BLOOD := Color("d9452b")
-const PANEL := Color("1b171e")
-const PANEL_LIGHT := Color("2b2530")
-const DIM := Color("9a917f")
+const BONE := Color("e6dac2")
+const BRASS := Color("e8c46c")
+const BLOOD := Color("e0503f")
+const INK := Color("17110f")
+const PAPER := Color("cdbd9f")
+const DIM := Color("b3a189")
 const GOOD := Color("7fc77a")
+const COURAGE := Color("9cc6d8")
 
 const UNITS: Dictionary[StringName, Color] = {
 	&"priest": Color("4f7fc4"),

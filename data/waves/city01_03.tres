@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="WaveDef" format=3]
+[gd_resource type="Resource" script_class="WaveDef" format=3 uid="uid://n1ehe36mv3g5"]
 
-[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="1_x80yl"]
-[ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="2_uyi28"]
-[ext_resource type="Script" path="res://data/defs/wave_def.gd" id="3_ikn03"]
+[ext_resource type="Resource" uid="uid://cqm8vk8jmmxj" path="res://data/enemies/ghoul.tres" id="1_x80yl"]
+[ext_resource type="Resource" uid="uid://bnm08t7pnm6ch" path="res://data/enemies/armored_demon.tres" id="2_uyi28"]
+[ext_resource type="Script" uid="uid://d3rekcja31c4a" path="res://data/defs/wave_def.gd" id="3_ikn03"]
 
 [resource]
 script = ExtResource("3_ikn03")

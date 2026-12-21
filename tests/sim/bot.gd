@@ -28,8 +28,8 @@ var _road: PackedVector2Array
 var _cells: Array[Vector2i] = []
 
 
-func _init(map: MapDef, opening: String, cycle: String, careless := false, rng_seed := 1) -> void:
-	sim = Simulation.new(map, rng_seed)
+func _init(map: MapDef, opening: String, cycle: String, careless := false, rng_seed := 1, difficulty := Difficulty.Level.PENANCE) -> void:
+	sim = Simulation.new(map, rng_seed, difficulty)
 	_rng.seed = rng_seed
 	_opening = opening.split(" ", false)
 	_cycle = cycle.split(" ", false)
@@ -69,6 +69,8 @@ func summary() -> String:
 
 
 func _shop() -> void:
+	if _cycle.is_empty() and _next >= _opening.size():
+		return
 	# Um plano sem mais nada para comprar não pode prender o laço.
 	var skipped := 0
 	while skipped <= _cycle.size():
