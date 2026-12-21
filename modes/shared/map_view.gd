@@ -1,27 +1,36 @@
 class_name MapView
 extends Node3D
-## Parte fixa do cenário: chão, caminho, áreas de construção e a vila em volta.
+## Parte fixa do cenário: chão, caminho, áreas de construção e a cidade em volta.
 
 const PATH_WIDTH := 2.0
+const CITY_SHADER := preload("res://modes/shared/scenery.gdshader")
+const GROUND_SHADER := preload("res://modes/shared/ground.gdshader")
+const OUTLINE_SHADER := preload("res://modes/shared/outline.gdshader")
+const PAINT := preload("res://assets/scenery/atlas.png")
+const EARTH := preload("res://assets/scenery/chao_terra.png")
+const ROAD := preload("res://assets/scenery/chao_rua.png")
+const SLAB := preload("res://assets/scenery/chao_laje.png")
+## Pontos do mapa de distâncias por casa.
+const FIELD_DETAIL := 2
+const TORCH_REACH := 2.6
 
 var _grid_lines: MeshInstance3D
 
 
 ## Com on_table, o chão é uma base do tamanho da maquete em vez de ir até o horizonte.
 func setup(map: MapDef, on_table := false) -> void:
-	var size := Vector2(map.grid_size)
+	var pieces := Scenery.plan(map)
+	var area := TableBoard.AREA
 	if on_table:
-		var base := TableBoard.AREA
-		var center := base.get_center()
-		Look.add(self, Look.box(Vector3(base.size.x, 0.6, base.size.y)), Color("2a3036"), Vector3(center.x, -0.3, center.y))
-		Look.add(self, Look.box(Vector3(base.size.x + 0.8, 0.5, base.size.y + 0.8)), Color("4a3826"), Vector3(center.x, -0.45, center.y))
+		var center := area.get_center()
+		Look.add(self, Look.box(Vector3(area.size.x + 0.8, 0.7, area.size.y + 0.8)), Color("4a3826"), Vector3(center.x, -0.37, center.y))
 	else:
-		Look.add(self, Look.box(Vector3(size.x + 60, 0.2, size.y + 60)), Color("20262b"), Vector3(size.x / 2, -0.1, size.y / 2))
-	_build_path(map.path_points)
-	for area in map.build_areas:
-		_build_area(area)
+		area = Rect2(Vector2.ZERO, map.grid_size).grow(30)
+	_build_ground(map, pieces, area)
+	if not on_table:
+		pieces.append_array(Scenery.outskirts(map))
+	_build_city(pieces)
 	_grid_lines = _build_grid_lines(map.build_areas)
-	_build_village(map)
 	show_grid(false)
 
 
@@ -30,25 +39,74 @@ func show_grid(shown: bool) -> void:
 	_grid_lines.visible = shown
 
 
-func _build_path(points: PackedVector2Array) -> void:
-	var edge := Color("3a322c")
-	var fill := Color("6b5c4b")
-	for layer in [[PATH_WIDTH + 0.35, edge, 0.01], [PATH_WIDTH, fill, 0.03]]:
-		var width: float = layer[0]
-		for i in points.size():
-			Look.add(self, Look.cylinder(width / 2, width / 2, 0.02), layer[1], Vector3(points[i].x, layer[2], points[i].y))
-			if i == 0:
-				continue
-			var delta := points[i] - points[i - 1]
-			var middle := (points[i] + points[i - 1]) / 2
-			var part := Look.add(self, Look.box(Vector3(delta.length(), 0.02, width)), layer[1], Vector3(middle.x, layer[2], middle.y))
-			part.rotation.y = -delta.angle()
+func _build_city(pieces: Array[Scenery.Piece]) -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = CITY_SHADER
+	paint.set_shader_parameter(&"paint", PAINT)
+	var outline := ShaderMaterial.new()
+	outline.shader = OUTLINE_SHADER
+	outline.set_shader_parameter(&"width", 0.03)
+	paint.next_pass = outline
+	var node := MeshInstance3D.new()
+	node.mesh = Scenery.build(pieces)
+	node.material_override = paint
+	add_child(node)
 
 
-func _build_area(area: Rect2i) -> void:
-	var center := Vector2(area.position) + Vector2(area.size) / 2.0
-	Look.add(self, Look.box(Vector3(area.size.x + 0.2, 0.06, area.size.y + 0.2)), Color("5a5147"), Vector3(center.x, 0.0, center.y))
-	Look.add(self, Look.box(Vector3(area.size.x, 0.08, area.size.y)), Color("3d4248"), Vector3(center.x, 0.0, center.y))
+func _build_ground(map: MapDef, pieces: Array[Scenery.Piece], area: Rect2) -> void:
+	var plane := PlaneMesh.new()
+	plane.size = area.size
+	plane.center_offset = Vector3(area.get_center().x, 0, area.get_center().y)
+	var material := ShaderMaterial.new()
+	material.shader = GROUND_SHADER
+	material.set_shader_parameter(&"earth", EARTH)
+	material.set_shader_parameter(&"road", ROAD)
+	material.set_shader_parameter(&"slab", SLAB)
+	var rect := TableBoard.AREA.grow(4)
+	material.set_shader_parameter(&"field", ImageTexture.create_from_image(_field(map, pieces, rect)))
+	material.set_shader_parameter(&"field_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+	var node := MeshInstance3D.new()
+	node.mesh = plane
+	node.material_override = material
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+## Distância de cada ponto até a rua e até as lajes, e a luz das tochas. O shader do chão desenha a partir disso.
+func _field(map: MapDef, pieces: Array[Scenery.Piece], rect: Rect2) -> Image:
+	var points := map.path_points.duplicate()
+	points[0].x = rect.position.x # a rua continua para fora do portão
+	var size := Vector2i(rect.size) * FIELD_DETAIL
+	var image := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBAH)
+	for y in size.y:
+		for x in size.x:
+			var at := rect.position + (Vector2(x, y) + Vector2(0.5, 0.5)) / FIELD_DETAIL
+			var street := INF
+			for i in range(1, points.size()):
+				street = minf(street, at.distance_to(Geometry2D.get_closest_point_to_segment(at, points[i - 1], points[i])))
+			var build := INF
+			for area in map.build_areas:
+				var off := (at - Vector2(area.position) - Vector2(area.size) / 2.0).abs() - Vector2(area.size) / 2.0
+				build = minf(build, off.max(Vector2.ZERO).length() + minf(maxf(off.x, off.y), 0.0))
+			image.set_pixel(x, y, Color(street - PATH_WIDTH / 2.0, build, 0.0))
+	for piece in pieces:
+		match piece.name:
+			&"tocha":
+				_add_light(image, rect, Vector2(piece.at.origin.x, piece.at.origin.z), TORCH_REACH)
+			&"catedral":
+				_add_light(image, rect, Vector2(piece.at.origin.x - 0.4, piece.at.origin.z), 4.0)
+	return image
+
+
+func _add_light(image: Image, rect: Rect2, at: Vector2, reach: float) -> void:
+	var from := Vector2i((at - rect.position - Vector2.ONE * reach) * FIELD_DETAIL).max(Vector2i.ZERO)
+	var to := Vector2i((at - rect.position + Vector2.ONE * reach) * FIELD_DETAIL).min(image.get_size() - Vector2i.ONE)
+	for y in range(from.y, to.y + 1):
+		for x in range(from.x, to.x + 1):
+			var point := rect.position + (Vector2(x, y) + Vector2(0.5, 0.5)) / FIELD_DETAIL
+			var color := image.get_pixel(x, y)
+			color.b += pow(maxf(0.0, 1.0 - point.distance_to(at) / reach), 1.5)
+			image.set_pixel(x, y, color)
 
 
 func _build_grid_lines(areas: Array[Rect2i]) -> MeshInstance3D:
@@ -63,62 +121,3 @@ func _build_grid_lines(areas: Array[Rect2i]) -> MeshInstance3D:
 			mesh.surface_add_vertex(Vector3(area.end.x, 0.06, y))
 	mesh.surface_end()
 	return Look.add(self, mesh, Color(Look.BRASS, 0.35), Vector3.ZERO, true)
-
-
-func _build_village(map: MapDef) -> void:
-	var path := SimPath.new(map.path_points)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = map.scenery_seed # só enfeite: cada cidade tem sempre as mesmas casas
-	var free := func(rect: Rect2) -> bool:
-		for area in map.build_areas:
-			if rect.grow(0.4).intersects(Rect2(area)):
-				return false
-		var distance := 0.0
-		while distance <= path.length():
-			if rect.grow(PATH_WIDTH / 2 + 0.4).has_point(path.position_at(distance)):
-				return false
-			distance += 0.5
-		return true
-	var houses: Array[Rect2] = []
-	for attempt in 260:
-		var size := Vector2(rng.randf_range(1.8, 3.2), rng.randf_range(1.6, 2.6))
-		var rect := Rect2(Vector2(rng.randf_range(-3, map.grid_size.x + 1), rng.randf_range(-2.5, map.grid_size.y + 1)), size)
-		# A catedral fica no fim do caminho, à direita.
-		if rect.end.x > map.grid_size.x - 1 and absf(rect.get_center().y - map.path_points[-1].y) < 5.0:
-			continue
-		if free.call(rect) and not houses.any(func(other: Rect2) -> bool: return other.grow(0.5).intersects(rect)):
-			houses.append(rect)
-			_build_house(rect, rng)
-	_build_gate(map.path_points[0])
-	_build_cathedral(map.path_points[-1])
-
-
-func _build_house(rect: Rect2, rng: RandomNumberGenerator) -> void:
-	var center := rect.get_center()
-	var height := rng.randf_range(0.8, 1.3)
-	Look.add(self, Look.box(Vector3(rect.size.x, height, rect.size.y)), Color("4a4248").darkened(rng.randf() * 0.25), Vector3(center.x, height / 2, center.y))
-	var roof := PrismMesh.new()
-	roof.size = Vector3(rect.size.y + 0.3, 0.9, rect.size.x + 0.3)
-	var node := Look.add(self, roof, Color("2c2a38").lightened(rng.randf() * 0.08), Vector3(center.x, height + 0.45, center.y))
-	node.rotation.y = PI / 2
-	if rng.randf() < 0.45:
-		Look.add(self, Look.box(Vector3(0.35, 0.4, 0.05)), Color("f0b04a"), Vector3(center.x + rng.randf_range(-0.5, 0.5), height * 0.5, rect.end.y + 0.02), true)
-
-
-func _build_gate(start: Vector2) -> void:
-	for side in [-1.0, 1.0]:
-		Look.add(self, Look.cylinder(0.8, 0.7, 2.8), Color("55505a"), Vector3(start.x - 0.6, 1.4, start.y + side * 1.9))
-		Look.add(self, Look.cylinder(0.95, 0.0, 1.0), Color("2c2a38"), Vector3(start.x - 0.6, 3.3, start.y + side * 1.9))
-	Look.add(self, Look.box(Vector3(0.6, 0.5, 3.0)), Color("55505a"), Vector3(start.x - 0.6, 2.4, start.y))
-
-
-func _build_cathedral(end: Vector2) -> void:
-	var stone := Color("7a7068")
-	Look.add(self, Look.box(Vector3(4.0, 2.6, 3.4)), stone, Vector3(end.x + 2.6, 1.3, end.y))
-	var roof := PrismMesh.new()
-	roof.size = Vector3(3.8, 1.5, 4.3)
-	Look.add(self, roof, Color("3a3446"), Vector3(end.x + 2.6, 3.3, end.y)).rotation.y = PI / 2
-	for side in [-1.0, 1.0]:
-		Look.add(self, Look.box(Vector3(1.1, 4.2, 1.1)), stone.lightened(0.08), Vector3(end.x + 0.8, 2.1, end.y + side * 1.8))
-		Look.add(self, Look.cylinder(0.85, 0.0, 1.8), Color("3a3446"), Vector3(end.x + 0.8, 5.1, end.y + side * 1.8))
-	Look.add(self, Look.box(Vector3(0.06, 1.4, 1.1)), Color("f0b04a"), Vector3(end.x + 0.58, 0.8, end.y), true)

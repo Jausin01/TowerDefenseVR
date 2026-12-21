@@ -52,10 +52,12 @@ func step() -> void:
 	events.clear()
 	impacts_this_tick.clear()
 	_spawn_wave()
+	TransformSystem.advance(enemies)
 	_move_enemies()
 	CourageSystem.step(units, enemies, path, events)
 	_attack()
 	_resolve_deaths()
+	TransformSystem.begin(enemies, events)
 	CorpseSystem.destroy_by_impacts(corpses, impacts_this_tick)
 	CorpseSystem.raise(self)
 	CorpseSystem.decay(corpses)
@@ -77,7 +79,7 @@ func find_unit(unit_id: int) -> UnitState:
 func state_hash() -> int:
 	var data := [tick, state, lives, money, wave_index]
 	for enemy in enemies:
-		data.append([enemy.id, enemy.def.id, enemy.distance, enemy.hp, enemy.raise_ticks])
+		data.append([enemy.id, enemy.def.id, enemy.distance, enemy.hp, enemy.raise_ticks, enemy.transform_ticks])
 	for unit in units:
 		data.append([unit.id, unit.def.id, unit.cell, unit.courage, unit.panic_ticks, unit.cooldown_ticks, unit.upgrades])
 	for corpse in corpses:
@@ -232,7 +234,7 @@ func _spawn_wave() -> void:
 func _move_enemies() -> void:
 	var remaining: Array[EnemyState] = []
 	for enemy in enemies:
-		enemy.distance += enemy.def.speed / SimTypes.TICK_RATE
+		enemy.distance += enemy.speed() / SimTypes.TICK_RATE
 		if enemy.distance >= path.length():
 			enemy.alive = false
 			lives = maxi(0, lives - enemy.def.leak_damage)
@@ -270,10 +272,12 @@ func _hit(unit: UnitState, target: EnemyState) -> void:
 
 func _resolve_deaths() -> void:
 	var remaining: Array[EnemyState] = []
+	var fallen: Array[EnemyState] = []
 	for enemy in enemies:
 		if enemy.alive:
 			remaining.append(enemy)
 			continue
+		fallen.append(enemy)
 		var pos := enemy.position(path)
 		money += enemy.def.reward
 		events.append({kind = &"death", enemy_id = enemy.id, pos = pos})
@@ -281,6 +285,17 @@ func _resolve_deaths() -> void:
 			var lifetime := roundi(CORPSE_LIFETIME_S * SimTypes.TICK_RATE)
 			corpses.append(CorpseState.new(_take_id(), pos, enemy.distance, lifetime, enemy.def))
 	enemies = remaining
+	for enemy in fallen:
+		_split(enemy)
+
+
+## Saem de onde ele caiu e nunca à frente: matar cedo sempre vale a pena.
+func _split(enemy: EnemyState) -> void:
+	if enemy.def.splits_into == null:
+		return
+	for i in enemy.def.split_count:
+		spawn_enemy(enemy.def.splits_into, maxf(0.0, enemy.distance - i * enemy.def.split_gap))
+	events.append({kind = &"split", enemy_id = enemy.id, pos = enemy.position(path)})
 
 
 func _check_end() -> void:

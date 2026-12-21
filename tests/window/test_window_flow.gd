@@ -173,9 +173,27 @@ func test_bar_keeps_its_size_in_every_language() -> void:
 			window.hud.sell_pressed.emit()
 
 
-func test_bar_has_room_for_every_enemy_kind() -> void:
+func test_bar_keeps_its_size_in_the_last_wave_of_every_city() -> void:
+	sim.wave_index = 9
 	for mission in Campaign.MISSIONS:
-		assert_lte(mission.enemies().size(), Hud.MAX_ENEMY_KINDS)
+		if mission.map == null:
+			continue
+		sim.map = mission.map
+		for locale in Language.LOCALES:
+			TranslationServer.set_locale(locale)
+			await _assert_bar_fits("%s %s" % [mission.id, locale])
+
+
+func test_bar_has_room_for_every_enemy_kind() -> void:
+	# A barra mostra os inimigos de uma onda, não os da cidade inteira.
+	for mission in Campaign.MISSIONS:
+		if mission.map == null:
+			continue
+		for i in mission.map.waves.size():
+			var kinds := {}
+			for group in mission.map.waves[i].groups:
+				kinds[group.enemy.id] = true
+			assert_lte(kinds.size(), Hud.MAX_ENEMY_KINDS, "%s onda %d" % [mission.id, i + 1])
 
 
 func test_language_can_be_chosen_in_game() -> void:

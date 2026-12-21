@@ -3,23 +3,25 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8kr4jxpg13aj"
-path="res://.godot/imported/priest_padre_tinta.png-e403ef2bd82e30245a1ec13fc51093bc.ctex"
+path.bptc="res://.godot/imported/priest_padre_tinta.png-e403ef2bd82e30245a1ec13fc51093bc.bptc.ctex"
+path.astc="res://.godot/imported/priest_padre_tinta.png-e403ef2bd82e30245a1ec13fc51093bc.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "798e3f23708710856be10e33ca57e764"
+"md5": "04fb0dc09c3063b0f0a7391fa3d63cea"
 }
 
 [deps]
 
 source_file="res://assets/models/priest_padre_tinta.png"
-dest_files=["res://.godot/imported/priest_padre_tinta.png-e403ef2bd82e30245a1ec13fc51093bc.ctex"]
+dest_files=["res://.godot/imported/priest_padre_tinta.png-e403ef2bd82e30245a1ec13fc51093bc.bptc.ctex", "res://.godot/imported/priest_padre_tinta.png-e403ef2bd82e30245a1ec13fc51093bc.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

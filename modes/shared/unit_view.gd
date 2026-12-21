@@ -5,6 +5,8 @@ extends Node3D
 const BAR_WIDTH := 1.6
 ## Radianos por segundo ao virar para o alvo.
 const TURN_SPEED := 14.0
+## Intervalo entre badaladas, em segundos do jogo.
+const TOLL_SECONDS := 2.0
 
 ## Nulo enquanto o herói ainda usa formas simples.
 var model: HeroModel
@@ -14,12 +16,17 @@ var _bar := Node3D.new()
 var _fill: MeshInstance3D
 var _alert: Label3D
 var _heading := 0.0
+## Distância à frente e altura de onde sai o ataque.
+var _muzzle := Vector2(0.0, 1.1)
+var _next_toll := 0
 
 
 func setup(unit: UnitState) -> void:
 	position = Vector3(unit.center().x, 0.05, unit.center().y)
 	add_child(_body)
 	model = build_body(_body, unit.def)
+	if model != null:
+		_muzzle = unit.def.muzzle
 	_build_bar()
 
 
@@ -51,9 +58,32 @@ func attack(target: Vector2) -> void:
 		model.attack()
 
 
-## Altura de onde sai o ataque.
-func throw_height() -> float:
-	return HeroModel.THROW_HEIGHT if model != null else 1.1
+## O sino toca quando há alguém recebendo coragem dele (a mesma regra do CourageSystem).
+static func should_toll(unit: UnitState, units: Array[UnitState]) -> bool:
+	if unit.is_panicking() or unit.stat_support_courage() <= 0.0:
+		return false
+	return units.any(func(other: UnitState) -> bool:
+		var helped := other != unit and not other.is_panicking() and other.courage < other.stat_max_courage()
+		return helped and other.center().distance_to(unit.center()) <= unit.stat_support_radius())
+
+
+## Dá uma badalada, se a anterior já terminou. Devolve se tocou.
+func toll(tick: int) -> bool:
+	if tick < _next_toll:
+		return false
+	_next_toll = tick + ceili(TOLL_SECONDS * SimTypes.TICK_RATE)
+	if model != null:
+		model.attack()
+	return true
+
+
+## De onde sai o ataque, já apontado para o alvo, sem esperar o herói terminar de virar.
+func attack_origin(target: Vector2) -> Vector3:
+	var center := Vector2(position.x, position.z)
+	var delta := target - center
+	# Alvo colado: a chama não pode nascer depois dele.
+	var at := center + delta.limit_length(minf(_muzzle.x, delta.length() * 0.5))
+	return Vector3(at.x, _muzzle.y, at.y)
 
 
 ## Usado também para as peças da bandeja.
@@ -65,26 +95,10 @@ static func build_body(body: Node3D, def: UnitClassDef) -> HeroModel:
 		hero.position.y = 0.05
 		body.add_child(hero)
 		return hero
-	var id := def.id
-	var color: Color = Look.UNITS.get(id, Look.BONE)
+	var color: Color = Look.UNITS.get(def.id, Look.BONE)
 	Look.add(body, Look.cylinder(0.95, 0.95, 0.08), color.darkened(0.45))
 	Look.add(body, Look.cylinder(0.62, 0.34, 1.3), color, Vector3(0, 0.7, 0))
 	Look.add(body, Look.sphere(0.3), Color("c9a088"), Vector3(0, 1.6, 0))
-	match id:
-		&"priest":
-			Look.add(body, Look.box(Vector3(0.3, 1.2, 0.1)), Look.BONE, Vector3(0, 0.7, 0.5)).rotation.x = -0.2
-			Look.add(body, Look.cylinder(0.33, 0.24, 0.22), Color("1d1a22"), Vector3(0, 1.82, -0.02))
-			var stake := Look.add(body, Look.cylinder(0.07, 0.0, 0.9), Color("a5723f"), Vector3(0.6, 1.0, 0.35))
-			stake.rotation.x = PI / 2
-		&"bishop":
-			Look.add(body, Look.box(Vector3(0.26, 1.2, 0.1)), Color("8f2320"), Vector3(0, 0.7, 0.5)).rotation.x = -0.2
-			Look.add(body, Look.cylinder(0.3, 0.06, 0.75), Look.BONE, Vector3(0, 2.1, 0))
-			Look.add(body, Look.cylinder(0.32, 0.14, 0.45), Look.BRASS, Vector3(0.7, 0.75, 0.2))
-		&"pyro":
-			Look.add(body, Look.cylinder(0.26, 0.26, 0.85), Color("7d1f18"), Vector3(0, 1.0, -0.55))
-			Look.add(body, Look.sphere(0.32), Color("1d1a22"), Vector3(0, 1.68, -0.08))
-			var nozzle := Look.add(body, Look.cylinder(0.08, 0.17, 1.0), Look.BRASS, Vector3(0.5, 0.95, 0.5))
-			nozzle.rotation.x = PI / 2
 	return null
 
 

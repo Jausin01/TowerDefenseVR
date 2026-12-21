@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ci5xol1c5obv0" path="res://data/defs/unit_class_def.gd" id="1_ux88a"]
 [ext_resource type="Script" uid="uid://cqnh64keqwx3s" path="res://data/defs/upgrade_def.gd" id="2_f6nof"]
 [ext_resource type="Texture2D" uid="uid://cy7wbemcd1dcc" path="res://assets/ui/portrait_bishop.png" id="portrait"]
+[ext_resource type="PackedScene" path="res://assets/models/bishop.glb" id="model"]
 
 [sub_resource type="Resource" id="Resource_mvuba"]
 script = ExtResource("2_f6nof")
@@ -47,6 +48,7 @@ id = &"bishop"
 display_name = "UNIT_BISHOP"
 cost = 200
 portrait = ExtResource("portrait")
+model = ExtResource("model")
 attack_range = 3.0
 max_courage = 200.0
 courage_regen = 8.0

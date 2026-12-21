@@ -16,6 +16,8 @@ extends Resource
 
 ## Outra semente, outra disposição das casas em volta.
 @export var scenery_seed := 11
+## Muralha com torres em volta de tudo.
+@export var walled := false
 
 @export_group("Ondas")
 @export var waves: Array[WaveDef] = []

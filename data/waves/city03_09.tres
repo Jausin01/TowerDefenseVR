@@ -4,7 +4,7 @@
 [ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="ghoul"]
 [ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="armored_demon"]
 [ext_resource type="Resource" path="res://data/enemies/necromancer.tres" id="necromancer"]
-[ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="apparition"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf.tres" id="werewolf"]
 
 [resource]
 script = ExtResource("script")
@@ -24,9 +24,9 @@ groups = Array[Dictionary]([{
 &"enemy": ExtResource("necromancer"),
 &"interval": 6.00
 }, {
-&"count": 2,
-&"delay": 4.0,
-&"enemy": ExtResource("apparition"),
-&"interval": 6.00
+&"count": 3,
+&"delay": 7.0,
+&"enemy": ExtResource("werewolf"),
+&"interval": 7.00
 }])
 bonus = 170

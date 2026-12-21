@@ -8,6 +8,8 @@ var _effects := Effects.new()
 var _units: Dictionary[int, UnitView] = {}
 ## Um Crowd por tipo de inimigo.
 var _enemies: Dictionary[StringName, Crowd] = {}
+## Os que têm modelo próprio, por id do inimigo.
+var _models: Dictionary[int, EnemyModel] = {}
 var _terror_rings: Dictionary[float, Crowd] = {}
 var _health_back: Crowd
 var _health_fill: Crowd
@@ -38,7 +40,7 @@ func refresh(camera_basis: Basis) -> void:
 
 func _refresh_units(camera_basis: Basis) -> void:
 	var alive := {}
-	var time_scale := 0.0 if _runner.paused else float(_runner.speed)
+	var time_scale := _time_scale()
 	for unit in _sim.units:
 		alive[unit.id] = true
 		if not _units.has(unit.id):
@@ -55,6 +57,7 @@ func _refresh_units(camera_basis: Basis) -> void:
 
 func _refresh_enemies(camera_basis: Basis) -> void:
 	var bodies := {}
+	var alive := {}
 	var rings := {}
 	var backs: Array[Transform3D] = []
 	var fills: Array[Transform3D] = []
@@ -62,22 +65,35 @@ func _refresh_enemies(camera_basis: Basis) -> void:
 	var lag := (1.0 - _runner.alpha()) / SimTypes.TICK_RATE
 	for enemy in _sim.enemies:
 		var id := enemy.def.id
-		if not _enemies.has(id):
-			_enemies[id] = _create_enemy_crowd(id)
-		var distance := maxf(0.0, enemy.distance - enemy.def.speed * lag)
+		var distance := maxf(0.0, enemy.distance - enemy.speed() * lag)
 		var pos := _sim.path.position_at(distance)
 		var heading := _sim.path.position_at(distance + 0.3) - pos
 		var bob := absf(sin(distance * 3.0)) * 0.12
 		var basis := Basis(Vector3.UP, atan2(heading.x, heading.y))
-		_append(bodies, id, Transform3D(basis, _ground(pos, bob)))
+		if enemy.def.model != null:
+			alive[enemy.id] = true
+			_follow(enemy, distance, lag, Transform3D(basis, _ground(pos)))
+		else:
+			if not _enemies.has(id):
+				_enemies[id] = _create_enemy_crowd(id)
+			_append(bodies, id, Transform3D(basis, _ground(pos, bob)))
 		if enemy.def.terror_radius > 0.0:
 			_append(rings, enemy.def.terror_radius, Transform3D(Basis.IDENTITY, _ground(pos, 0.12)))
 		if enemy.hp < enemy.max_hp:
 			var ratio := clampf(enemy.hp / enemy.max_hp, 0.0, 1.0)
-			var at := _ground(pos, _height(id) + 0.5)
+			var at := _ground(pos, _height(enemy.def) + 0.5)
 			backs.append(Transform3D(camera_basis.scaled_local(Vector3(1.3, 0.24, 1)), at))
 			var offset := camera_basis * Vector3(-0.6 * (1.0 - ratio), 0, 0.05)
 			fills.append(Transform3D(camera_basis.scaled_local(Vector3(maxf(1.2 * ratio, 0.01), 0.14, 1)), at + offset))
+	for id in _models.keys():
+		var model := _models[id]
+		if not is_instance_valid(model):
+			_models.erase(id)
+		elif model.is_dying():
+			model.time_scale = _time_scale()
+		elif not alive.has(id):
+			model.queue_free()
+			_models.erase(id)
 	for id in _enemies:
 		_enemies[id].show_at(_list(bodies, id))
 	for radius in rings:
@@ -89,30 +105,51 @@ func _refresh_enemies(camera_basis: Basis) -> void:
 	_health_fill.show_at(fills)
 
 
+func _follow(enemy: EnemyState, distance: float, lag: float, at: Transform3D) -> void:
+	if not _models.has(enemy.id):
+		_models[enemy.id] = EnemyModel.new(enemy.def)
+		add_child(_models[enemy.id])
+	var model := _models[enemy.id]
+	model.transform = at
+	if model.follow(enemy, distance, lag):
+		_effects.transform_burst(at.origin)
+
+
+func _time_scale() -> float:
+	return 0.0 if _runner.paused else float(_runner.speed)
+
+
 func _on_ticked() -> void:
 	for event in _sim.events:
 		match event.kind:
 			&"attack":
 				_show_attack(event)
 			&"death":
-				_effects.puff(_ground(event.pos), Color("8a6a6a"))
+				if _models.has(event.enemy_id):
+					_models[event.enemy_id].die()
+				else:
+					_effects.puff(_ground(event.pos), Color("8a6a6a"))
+			&"split":
+				_effects.transform_burst(_ground(event.pos))
 			&"raise":
 				_effects.raise(_ground(event.pos))
 			&"panic":
 				var unit := _sim.find_unit(event.unit_id)
 				if unit != null:
 					_effects.panic(_ground(unit.center()))
+	for unit in _sim.units:
+		if _units.has(unit.id) and UnitView.should_toll(unit, _sim.units) and _units[unit.id].toll(_sim.tick):
+			_effects.toll(_ground(unit.center()), unit.stat_support_radius(), _runner.speed)
 
 
 func _show_attack(event: Dictionary) -> void:
 	var unit := _sim.find_unit(event.unit_id)
 	if unit == null:
 		return
-	var height := 1.1
+	var from := _ground(unit.center(), 1.1)
 	if _units.has(unit.id):
 		_units[unit.id].attack(event.target_pos)
-		height = _units[unit.id].throw_height()
-	var from := _ground(unit.center(), height)
+		from = _units[unit.id].attack_origin(event.target_pos)
 	var to := _ground(event.target_pos, 0.6)
 	if unit.stat_damage_type() == SimTypes.DamageType.FIRE:
 		_effects.flame(from, to, unit.stat_splash())
@@ -165,8 +202,10 @@ func _merge(parts: Array) -> Mesh:
 	return tool.commit()
 
 
-func _height(id: StringName) -> float:
-	match id:
+func _height(def: EnemyDef) -> float:
+	if def.model != null:
+		return HeroModel.HEIGHT * def.size
+	match def.id:
 		&"armored_demon", &"necromancer":
 			return 2.5
 		&"apparition":

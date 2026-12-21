@@ -28,20 +28,25 @@ ENEMY_RISEN_GHOUL,Risen Ghoul,Carniçal reerguido,Necrófago alzado,Goule relev�
 ENEMY_ARMORED_DEMON,Armored Demon,Demônio encouraçado,Demonio acorazado,Démon cuirassé
 ENEMY_NECROMANCER,Necromancer,Necromante,Nigromante,Nécromancien
 ENEMY_APPARITION,Apparition,Aparição,Aparición,Apparition
+ENEMY_WEREWOLF,Werewolf,Lobisomem,Hombre lobo,Loup-garou
+ENEMY_VAMPIRE,Vampire Countess,Condessa Vampira,Condesa vampira,Comtesse vampire
+ENEMY_VAMPIRE_BAT,Bats,Morcegos,Murciélagos,Chauves-souris
 DAMAGE_PHYSICAL,physical damage,dano físico,daño físico,dégâts physiques
 DAMAGE_HOLY,holy damage,dano sagrado,daño sagrado,dégâts sacrés
 DAMAGE_FIRE,fire damage,dano de fogo,daño de fuego,dégâts de feu
-WEAK_PHYSICAL,physical,físico,lo físico,aux coups
-WEAK_HOLY,holy,sagrado,lo sagrado,au sacré
-WEAK_FIRE,fire,fogo,el fuego,au feu
+WEAK_PHYSICAL,physical,físico,lo físico,les coups
+WEAK_HOLY,holy,sagrado,lo sagrado,le sacré
+WEAK_FIRE,fire,fogo,el fuego,le feu
 RESIST_PHYSICAL,physical,físico,lo físico,aux coups
 RESIST_HOLY,holy,sagrado,lo sagrado,au sacré
 RESIST_FIRE,fire,fogo,el fuego,au feu
-HINT_WEAK,weak to %s,fraco a %s,débil ante %s,vulnérable %s
+HINT_WEAK,weak to %s,fraco a %s,teme %s,craint %s
 HINT_RESIST,resists %s,resiste a %s,resiste %s,résiste %s
 HINT_TERROR,frightens heroes,assusta heróis,asusta a los héroes,effraie les héros
 HINT_RAISE,raises the dead,levanta os mortos,levanta a los muertos,relève les morts
 LIST_AND, and , e , y , et 
+HINT_TRANSFORM,becomes a beast at half health (%s),vira fera com metade da vida (%s),se vuelve bestia con media vida (%s),devient une bête à mi-vie (%s)
+HINT_SPLIT,leaves %d× %s (%s),deixa %d× %s (%s),deja %d× %s (%s),laisse %d× %s (%s)
 STAT_DAMAGE,+%s damage,+%s dano,+%s daño,+%s dégâts
 STAT_RANGE,+%s range,+%s alcance,+%s alcance,+%s portée
 STAT_SPLASH,+%s area,+%s área,+%s área,+%s zone

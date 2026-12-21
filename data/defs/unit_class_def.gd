@@ -9,6 +9,8 @@ extends Resource
 @export var portrait: Texture2D
 ## Modelo animado (ver HeroModel). Sem ele, o herói é feito de formas simples.
 @export var model: PackedScene
+## De onde sai o ataque do modelo, já em escala: distância à frente do herói e altura.
+@export var muzzle := Vector2(0.0, 2.1)
 ## Fração do total gasto devolvida ao vender.
 @export var sell_ratio := 0.7
 

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" uid="uid://i84xwyhfa68p" path="res://data/defs/enemy_def.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/werewolf.glb" id="model"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf_beast.tres" id="beast"]
+
+[resource]
+script = ExtResource("script")
+id = &"werewolf"
+display_name = "ENEMY_WEREWOLF"
+max_hp = 220.0
+speed = 0.9
+leak_damage = 3
+reward = 35
+model = ExtResource("model")
+stride = 1.35
+transforms_into = ExtResource("beast")

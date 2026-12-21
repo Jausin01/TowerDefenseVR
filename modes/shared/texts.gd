@@ -131,6 +131,10 @@ static func describe_enemy(enemy: EnemyDef) -> String:
 		parts.append(t("HINT_RESIST") % t("LIST_AND").join(strong))
 	if enemy.raise_interval > 0.0:
 		parts.append(t("HINT_RAISE"))
+	if enemy.transforms_into != null:
+		parts.append(t("HINT_TRANSFORM") % describe_enemy(enemy.transforms_into))
+	if enemy.splits_into != null:
+		parts.append(t("HINT_SPLIT") % [enemy.split_count, t(enemy.splits_into.display_name), describe_enemy(enemy.splits_into)])
 	return ", ".join(parts)
 
 

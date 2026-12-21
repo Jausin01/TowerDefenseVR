@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="ghoul"]
 [ext_resource type="Resource" path="res://data/enemies/armored_demon.tres" id="armored_demon"]
 [ext_resource type="Resource" path="res://data/enemies/apparition.tres" id="apparition"]
+[ext_resource type="Resource" path="res://data/enemies/werewolf.tres" id="werewolf"]
 
 [resource]
 script = ExtResource("script")
@@ -21,6 +22,11 @@ groups = Array[Dictionary]([{
 &"count": 1,
 &"delay": 6.0,
 &"enemy": ExtResource("apparition"),
+&"interval": 1.00
+}, {
+&"count": 1,
+&"delay": 8.0,
+&"enemy": ExtResource("werewolf"),
 &"interval": 1.00
 }])
 bonus = 120

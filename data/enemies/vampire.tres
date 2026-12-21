@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" uid="uid://i84xwyhfa68p" path="res://data/defs/enemy_def.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/vampire.glb" id="model"]
+[ext_resource type="Resource" path="res://data/enemies/vampire_bat.tres" id="bat"]
+
+[resource]
+script = ExtResource("script")
+id = &"vampire"
+display_name = "ENEMY_VAMPIRE"
+max_hp = 880.0
+speed = 0.7
+leak_damage = 8
+reward = 120
+model = ExtResource("model")
+stride = 0.9
+size = 1.25
+resistances = Dictionary[int, float]({
+0: 0.5,
+1: 2.0
+})
+terror_radius = 5.0
+terror_drain = 20.0
+leaves_corpse = false
+splits_into = ExtResource("bat")
+split_count = 5

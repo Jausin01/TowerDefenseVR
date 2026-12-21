@@ -69,6 +69,27 @@ func test_maps_are_well_formed() -> void:
 					break
 
 
+func test_werewolf_only_shows_up_late_in_the_third_city() -> void:
+	for mission in _playable():
+		var counts := mission.map.waves.map(func(wave: WaveDef) -> int:
+			var total := 0
+			for group in wave.groups:
+				if group.enemy.id == &"werewolf":
+					total += group.count
+			return total)
+		assert_eq(counts, [0, 0, 0, 0, 0, 1, 1, 2, 3, 2] if mission.id == &"ponte" else [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], mission.id)
+
+
+func test_vampire_is_the_boss_of_the_last_wave_of_the_third_city() -> void:
+	for mission in _playable():
+		for i in mission.map.waves.size():
+			var bosses := 0
+			for group in mission.map.waves[i].groups:
+				if group.enemy.id == &"vampire":
+					bosses += group.count
+			assert_eq(bosses, 1 if mission.id == &"ponte" and i == 9 else 0, "%s onda %d" % [mission.id, i + 1])
+
+
 func test_every_city_falls_without_defense_and_holds_with_a_full_team() -> void:
 	for mission in _playable():
 		var nobody := Bot.new(mission.map, "", "").play()

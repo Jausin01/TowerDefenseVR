@@ -50,7 +50,7 @@ func _ready() -> void:
 	add_child(board)
 	board.add_child(tray)
 	board.add_child(status)
-	status.position = Vector3(0, 0.33, -TableBoard.HALF_DEPTH - 0.06)
+	status.position = Vector3(0, 0.39, -TableBoard.HALF_DEPTH - 0.06) # acima das torres da muralha
 	status.rotation.x = deg_to_rad(-12)
 	add_child(unit_panel)
 	_message.billboard = BaseMaterial3D.BILLBOARD_ENABLED

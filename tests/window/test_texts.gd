@@ -53,6 +53,16 @@ func test_wave_tells_how_to_answer_each_enemy() -> void:
 	assert_eq(Texts.describe_wave(wave), "1× Demônio\n   fraco a sagrado, resiste a físico\n2× Aparição\n   assusta heróis")
 
 
+func test_wave_warns_about_the_other_form() -> void:
+	assert_eq(Texts.describe_enemy(load("res://data/enemies/werewolf.tres")),
+		"vira fera com metade da vida (assusta heróis, fraco a fogo, resiste a físico)")
+
+
+func test_wave_warns_about_what_the_boss_leaves_behind() -> void:
+	assert_eq(Texts.describe_enemy(load("res://data/enemies/vampire.tres")),
+		"assusta heróis, fraco a sagrado, resiste a físico, deixa 5× Morcegos (fraco a fogo)")
+
+
 func test_texts_follow_the_language() -> void:
 	var upgrade := UpgradeDef.new()
 	upgrade.damage_type_override = SimTypes.DamageType.FIRE
@@ -61,8 +71,8 @@ func test_texts_follow_the_language() -> void:
 	var expected := {
 		"pt_BR": ["+0,5 alcance, dano de fogo", "fraco a sagrado, resiste a físico e fogo"],
 		"en": ["+0.5 range, fire damage", "weak to holy, resists physical and fire"],
-		"es": ["+0,5 alcance, daño de fuego", "débil ante lo sagrado, resiste lo físico y el fuego"],
-		"fr": ["+0,5 portée, dégâts de feu", "vulnérable au sacré, résiste aux coups et au feu"],
+		"es": ["+0,5 alcance, daño de fuego", "teme lo sagrado, resiste lo físico y el fuego"],
+		"fr": ["+0,5 portée, dégâts de feu", "craint le sacré, résiste aux coups et au feu"],
 	}
 	for locale in expected:
 		TranslationServer.set_locale(locale)

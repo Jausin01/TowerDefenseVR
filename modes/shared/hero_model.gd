@@ -5,8 +5,6 @@ extends Node3D
 const SCALE := 1.6
 ## Topo da cabeça, já em escala.
 const HEIGHT := 3.4
-## Altura de onde sai o ataque, já em escala.
-const THROW_HEIGHT := 2.1
 ## Quanto espera com a arma erguida antes de relaxar.
 const READY_SECONDS := 1.2
 const BLEND := 0.15
@@ -27,7 +25,7 @@ func _init(scene: PackedScene) -> void:
 	body.scale = Vector3.ONE * SCALE
 	add_child(body)
 	for mesh: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
-		mesh.material_override = _material(scene, mesh)
+		mesh.material_override = painted(scene, mesh)
 	_player = body.find_children("*", "AnimationPlayer", true, false)[0]
 	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	for loop in [&"parado", &"pronto", &"panico"]:
@@ -78,7 +76,8 @@ func length(animation: StringName) -> float:
 	return _player.get_animation(animation).length
 
 
-static func _material(scene: PackedScene, mesh: MeshInstance3D) -> ShaderMaterial:
+## A pintura do arquivo com a luz chapada e o contorno do jogo.
+static func painted(scene: PackedScene, mesh: MeshInstance3D) -> ShaderMaterial:
 	if not _materials.has(scene):
 		var paint := ShaderMaterial.new()
 		paint.shader = preload("res://modes/shared/toon.gdshader")

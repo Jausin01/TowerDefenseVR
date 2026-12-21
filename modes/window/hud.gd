@@ -268,7 +268,7 @@ func _build_wave_panel(parent: Control) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 28)
-	grid.add_theme_constant_override("v_separation", 12)
+	grid.add_theme_constant_override("v_separation", 6)
 	column.add_child(grid)
 	for i in MAX_ENEMY_KINDS:
 		var entry := Ui.column(grid, -2)

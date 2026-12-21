@@ -20,4 +20,5 @@ display_name = "CITY_VILA"
 path_points = PackedVector2Array(0, 4, 32, 4, 32, 12, 8, 12, 8, 20, 40, 20)
 starting_money = 700
 build_areas = Array[Rect2i]([Rect2i(8, 6, 11, 5), Rect2i(20, 6, 11, 5), Rect2i(34, 5, 5, 8), Rect2i(10, 14, 11, 5), Rect2i(24, 14, 11, 5), Rect2i(12, 0, 11, 2)])
+walled = true
 waves = Array[ExtResource("2_5whmq")]([ExtResource("3_ovtjf"), ExtResource("4_nnrto"), ExtResource("5_rum7e"), ExtResource("6_2kgp5"), ExtResource("7_gkfmg"), ExtResource("8_g1x31"), ExtResource("9_2t5g1"), ExtResource("10_xuc7b"), ExtResource("11_5yhih"), ExtResource("12_4w044")])

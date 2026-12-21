@@ -1,5 +1,5 @@
 class_name Look
-## Cores do jogo e materiais do mapa. As peças 3D ainda são provisórias.
+## Cores do jogo e materiais do mapa. Os inimigos ainda são peças provisórias.
 
 const BONE := Color("e6dac2")
 const BRASS := Color("e8c46c")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" uid="uid://i84xwyhfa68p" path="res://data/defs/enemy_def.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/vampire_bat.glb" id="model"]
+
+[resource]
+script = ExtResource("script")
+id = &"vampire_bat"
+display_name = "ENEMY_VAMPIRE_BAT"
+max_hp = 35.0
+speed = 3.0
+reward = 5
+model = ExtResource("model")
+stride = 1.5
+size = 0.75
+resistances = Dictionary[int, float]({
+2: 2.0
+})
+leaves_corpse = false
